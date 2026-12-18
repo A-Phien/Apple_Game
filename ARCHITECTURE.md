@@ -26,19 +26,20 @@ GameState gồm Ready, Running, Paused, SelectingUpgrade, Ended. RunPhase gồm 
 
 Sau ItemResolved, cập nhật dữ liệu rồi phát C# events cho các thành phần hiển thị. Mỗi tick chỉ chuyển trạng thái một lần, ưu tiên người chơi chết → Boss chết → chọn nâng cấp → chuyển theo thời gian. Khi chơi lại, tạo runId mới, dọn hiệu ứng, pool, coroutine, đăng ký sự kiện và đặt timeScale về 1.
 
-## Kế hoạch Inspector cho mốc 2 · chưa thực hiện
+## Mốc 2 · Inspector của Gameplay
 
-Sau khi duyệt, tạo bản sao SampleScene tại `Assets/Scenes/Gameplay.unity`. Giữ camera, ánh sáng và scene mẫu gốc. Dùng chung Gameplay cho thu hoạch và Boss. Khi có menu ở mốc 12, danh sách build dự kiến là MainMenu → Gameplay.
+Scene Gameplay giữ Main Camera và Global Light 2D từ SampleScene. Dùng cùng scene cho trận Boss sau này. Mở Gameplay bằng cách nhấp đúp trong Assets/Scenes. Không cần kéo thêm prefab vào scene.
 
-| GameObject | Component và cấu hình đề xuất |
+| GameObject | Cấu hình |
 |---|---|
-| Main Camera | Camera Orthographic, Size 5, Transform (0, 0, −10). Vùng nhìn X khoảng ±8,89 ở 16:9 |
-| Global Light 2D | Giữ Light 2D toàn cục từ scene mẫu |
-| EnvironmentRoot | Transform gốc (0, 0, 0), scale (1, 1, 1). Tách Sky, Distant, OrchardTrees, Ground, Foreground |
-| Ground | SpriteRenderer phủ ngang màn hình, mép trên Y = −3,8 |
-| OrchardTrees/Tree | Tạo một cây bằng SpriteRenderer thân và tán. Kéo Tree vào Assets/Prefabs/Environment để tạo prefab. Đặt ba instance tại X = −5, 0, 5 |
-| Tree/SpawnPoints | 2–4 Transform con dưới tán mỗi cây. Kiểm tra tọa độ thế giới X trong [−7,5, 7,5], Y trong [2,5, 3,5] |
-| Boundaries và DespawnZone | Đánh dấu biên camera và mốc Y = −4,3. Chừa nửa chiều rộng nhân vật ở hai biên. Gắn trigger xử lý bỏ lỡ ở mốc 4 |
-| Player và Basket | Đặt chân tại Y = −3,8. SpriteRenderer tạm cho người và giỏ. Lưu Player vào Assets/Prefabs/Player. Mốc 3 mới thêm Rigidbody2D, khóa Y và xoay Z, tách CatchCollider của giỏ khỏi HurtCollider của thân |
+| Main Camera | Transform (0, 0, −10), Orthographic, Size 5. Khung 16:9 có X từ −8,889 đến 8,889 |
+| EnvironmentRoot/Sky | SpriteRenderer dùng Valley, phủ khung hình. Bầu trời, núi, đường đất, hoa cùng một ảnh. Distant và Foreground để trống cho các lớp chuyển động sau này |
+| Ground, DespawnZone | Transform đánh dấu chân nhân vật Y = −3,8 và vùng thu hồi Y = −4,3. Chưa gắn collider |
+| Boundaries/Left và Right | Hai mép camera. Khi làm mốc 3 cần trừ phần nhân vật và giỏ nhô ra trước khi giới hạn di chuyển |
+| OrchardTrees | Ba instance Tree tại X = −5, 0, 5, Y = 0. Chỉnh hình cây qua CrownAndTrunk để giữ nguyên tọa độ điểm sinh |
+| Tree/SpawnPoints | Left (−1,68, 2,62), Middle (0, 3,18), Right (1,68, 2,62) theo gốc từng cây. Đổi tọa độ chung trong Prefab Mode |
+| Player | Gốc ở chân (0, −3,8, 0). CharacterSprite hiển thị người, Basket giữ BasketSprite phía trước với Order in Layer = 1. Gắn trigger ở Basket trong mốc 3 |
 
-Giữ Player, giỏ và vật phẩm phía trước cây. Kiểm tra Game View 16:9 với nhân vật ở giữa và sát hai biên. Đảm bảo tán không che đường rơi, không có điểm sinh ngoài khung và không có Missing Script. Chưa cần sinh táo hoặc viết điều khiển để nghiệm thu mốc 2.
+Hai prefab đặt tại Assets/Prefabs/Environment/Tree.prefab và Assets/Prefabs/Player/Player.prefab. Nhấp đúp prefab để chỉnh tất cả instance. Đổi một instance riêng trong Hierarchy sẽ tạo override. Không cần Unpack.
+
+Thứ tự Sorting Layer sau Default là Sky, Distant, Trees, Boss, Ground, Items, Player, Foreground. Cấu hình ảnh Sprite (2D and UI), Single, 100 pixels/unit. Tên các nút được công cụ Assets/Editor/SpringMapCheck.cs dùng để tìm tham chiếu. Công cụ chỉ chạy trong Editor. Bật Gizmos ở Scene View để xem mốc, dùng Apple Harvest → Validate Spring Map để kiểm tra.

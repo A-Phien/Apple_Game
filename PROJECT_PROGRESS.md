@@ -1,11 +1,11 @@
 # Tiến độ Apple Harvest
 
-**18/12/2026 · Mốc 1/15** — Đã đọc 23 mục GDD V2, kiểm kê dự án, xác định cấu hình Unity, lập tài liệu và kế hoạch mốc 2. Kết quả chạy Editor ghi trong [báo cáo](TEST_REPORT.md). Chờ xác nhận trước khi triển khai mốc 2.
+**18/12/2026 · Mốc 2/15** — Đã dựng vườn xuân và kiểm tra scene. Xem [báo cáo](TEST_REPORT.md). Chờ xác nhận trước khi triển khai mốc 3.
 
 | Mốc | Đầu ra cần nghiệm thu | Trạng thái |
 |---|---|---|
 | 1 | Dự án mở được, xác định phạm vi, tài liệu nền và kế hoạch tài nguyên tạm | Hoàn thành |
-| 2 | Vườn xuân 16:9, ba cây, điểm sinh, biên và nhân vật tạm | Chờ duyệt |
+| 2 | Vườn xuân 16:9, ba cây, điểm sinh, biên và nhân vật tạm | Hoàn thành |
 | 3 | Di chuyển, giỏ, HP, Dash và giới hạn biên | Chưa làm |
 | 4 | Sinh vật phẩm, hứng và bỏ lỡ đúng một lần | Chưa làm |
 | 5 | Thu hoạch 60 giây, HUD, pause, thua và chơi lại | Chưa làm |
@@ -26,6 +26,6 @@ Sáu tệp ở thư mục gốc gồm README.md, GAME_DESIGN.md, ARCHITECTURE.md
 
 Ngày 18/12/2026, đã khởi tạo kho Git cục bộ riêng tại Apple_Game trên nhánh main để lưu mốc 1. Giữ nguyên kho D:/ và cấu hình tin cậy của máy. Theo dõi Assets cùng các tệp .meta, Packages, ProjectSettings, GDD và tài liệu dự án. Loại trừ bộ nhớ đệm, log, cấu hình cá nhân và bản build. Chưa kết nối kho từ xa.
 
-## Khi được duyệt mốc 2
+## Bàn giao mốc 2
 
-Theo [kế hoạch Inspector](ARCHITECTURE.md), tạo Gameplay từ bản sao SampleScene, dựng vườn bằng hình cơ bản, đặt điểm sinh và nhân vật tạm. Kiểm tra khung hình, vị trí và tham chiếu. Ghi kết quả rồi dừng trước mốc 3.
+Gameplay là scene đầu trong danh sách build, SampleScene được giữ nguyên và tắt trong danh sách. Có 4 PNG, 2 prefab, 9 điểm sinh, biên và vùng thu hồi tạm. Đã thêm Sorting Layer và công cụ kiểm tra Editor. Xem [ảnh camera](Docs/Spring.png) và [Inspector](ARCHITECTURE.md). Mốc 3 sẽ thêm di chuyển, Dash, HP và collider khi được duyệt.

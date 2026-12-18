@@ -41,3 +41,27 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Sky
+    uniqueID: 20101011
+    locked: 0
+  - name: Distant
+    uniqueID: 20101012
+    locked: 0
+  - name: Trees
+    uniqueID: 20101013
+    locked: 0
+  - name: Boss
+    uniqueID: 20101014
+    locked: 0
+  - name: Ground
+    uniqueID: 20101015
+    locked: 0
+  - name: Items
+    uniqueID: 20101016
+    locked: 0
+  - name: Player
+    uniqueID: 20101017
+    locked: 0
+  - name: Foreground
+    uniqueID: 20101018
+    locked: 0

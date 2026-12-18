@@ -5,4 +5,6 @@
 | Apple_Harvest_Magical_Orchard_GDD_V2.docx | A Phiên, tài liệu dự án | Sơ đồ tham khảo trong Word, chưa nhập làm sprite |
 | Assets/Welcome, Assets/Settings, SampleScene | Mẫu Unity 2D có sẵn trong dự án | Giữ nguyên ở mốc 1 |
 
-Mốc 1 chưa nhập hình ảnh hoặc âm thanh bên ngoài. Mốc 2 dự kiến dùng sprite hình vuông và tròn của Unity để đánh dấu đất, cây, người và giỏ. Ghi đường dẫn, tác giả, nguồn, giấy phép và thay đổi khi thêm tài nguyên chính thức.
+## Mốc 2 · 18/12/2026
+
+Bốn ảnh PNG trong `Assets/Art/Spring` được tạo riêng cho dự án bằng công cụ tạo ảnh OpenAI theo mô tả bằng chữ, dùng làm đồ họa tạm. Không dùng ảnh tải ngoài. Valley là phong cảnh có sẵn đường đất và hoa tiền cảnh. Tree là cây táo nở hoa, dùng chung cho ba cây. Farmer và Basket là hai sprite độc lập, nền trong suốt. Kích thước hiển thị và hướng cây được chỉnh trong Unity, giữ nguyên PNG nguồn.

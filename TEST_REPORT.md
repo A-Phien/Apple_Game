@@ -1,5 +1,19 @@
 # Báo cáo kiểm thử · 18/12/2026
 
+## Mốc 2 · Vườn xuân
+
+Chạy Unity 6000.6.2f1 ở chế độ batch trong bản sao dự án để giữ phiên Editor chính mở. Mở lại Gameplay sau khi lưu. Dùng Apple Harvest → Validate Spring Map để chạy lại kiểm tra tại vị trí hiện tại.
+
+| ID | Thao tác và kỳ vọng | Kết quả |
+|---|---|---|
+| M2-01 | Biên dịch, mở scene, kiểm tra script, sprite, prefab và tham chiếu | PASS |
+| M2-02 | Camera Size 5, 3 cây đúng vị trí, 9 điểm sinh trong vùng GDD, mốc biên và Y hợp lệ | PASS |
+| M2-03 | Đặt Player tạm ở X = −7,92, 7,92 và 0. Kiểm tra bounds của người và giỏ nằm trong khung | PASS |
+| M2-04 | Kiểm tra ánh sáng và [ảnh camera 1920 × 1080](Docs/Spring.png) sau khi mở lại trên Direct3D 11 và 12 | PASS |
+| M2-05 | Play Mode, điều khiển, hứng táo và bản build Windows | NOT RUN |
+
+Lần đầu ảnh đen do Global Light 2D chỉ áp dụng cho Default. Đã bổ sung các lớp và kiểm tra ánh sáng. Lần chụp ngay sau khi nhập lại sprite có lỗi hiển thị texture. Sau khi mở lại scene trong hai phiên Editor độc lập, cả hai ảnh đều hiển thị đúng. Chưa kiểm tra trực tiếp phiên Editor đang mở của người dùng.
+
 ## Mốc 1 · Unity 6000.6.2f1 trên Windows
 
 Điều kiện chạy Editor ở chế độ nền là không có Editor khác mở cùng dự án. Trong lúc chạy, yêu cầu mở lần thứ hai bị Unity chặn. Phiên kiểm tra đã kết thúc và đã xác minh khóa được giải phóng. Không xóa UnityLockfile.

@@ -1,5 +1,7 @@
 # Luật chơi · GDD V2.0
 
+Mốc 2 hiện thực bố cục mục 5 trong [Gameplay](Assets/Scenes/Gameplay.unity). Chín điểm sinh có X từ −6,68 đến 6,68 và Y từ 2,62 đến 3,18. Chân nhân vật ở Y = −3,8. Hiện chỉ hiển thị cảnh tĩnh.
+
 Nguồn chi tiết là [GDD V2](Apple_Harvest_Magical_Orchard_GDD_V2.docx), mục 1–15. Các giá trị dưới đây là cấu hình khởi điểm, chưa qua chơi thử.
 
 ## Một ván chơi
