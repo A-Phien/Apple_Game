@@ -1,5 +1,7 @@
 # Nguồn tài nguyên
 
+Mốc 3 dùng lại Farmer và Basket của mốc 2. Màu đỏ khi mất máu được tạo bằng SpriteRenderer.color. Không thêm ảnh hoặc âm thanh mới.
+
 | Tài nguyên | Nguồn | Trạng thái |
 |---|---|---|
 | Apple_Harvest_Magical_Orchard_GDD_V2.docx | A Phiên, tài liệu dự án | Sơ đồ tham khảo trong Word, chưa nhập làm sprite |

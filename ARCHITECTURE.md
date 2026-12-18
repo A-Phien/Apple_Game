@@ -2,9 +2,9 @@
 
 ## Hiện trạng ngày 18/12/2026
 
-- Editor 6000.6.2f1, revision 770e33f6875c. Cấu hình mặc định 1920 × 1080. URP 17.6.0, cả 6 mức Quality tham chiếu UniversalRP → Renderer2D. Sorting Layer hiện chỉ có Default.
-- Input System 1.20.0, activeInputHandler = 1. Asset dự án là `Assets/Settings/InputSystem_Actions.inputactions`, gồm Player và UI. Có Move, chưa có action riêng cho bốn kỹ năng. Mốc 3 kiểm tra binding ngang và thêm Dash. Chỉ sử dụng Input System mới.
-- Unity Test Framework 1.8.0, uGUI 2.6.0. Build Settings bật duy nhất SampleScene. URP2DSceneTemplate nằm trong Settings. Chưa có prefab hay script gameplay. Welcome2DScript chỉ mở trang giới thiệu Unity.
+- Editor 6000.6.2f1, revision 770e33f6875c. Cấu hình mặc định 1920 × 1080. URP 17.6.0, cả 6 mức Quality tham chiếu UniversalRP → Renderer2D. Các Sorting Layer được liệt kê ở mục bản đồ.
+- Input System 1.20.0, activeInputHandler = 1. Asset dự án là `Assets/Settings/InputSystem_Actions.inputactions`, gồm Player và UI. Có Move, chưa có action riêng cho bốn kỹ năng. Mốc 3 dùng Keyboard.current của Input System để đọc trực tiếp các phím, giữ nguyên action Jump có sẵn trong mẫu. Chỉ sử dụng Input System mới.
+- Unity Test Framework 1.8.0, uGUI 2.6.0. Build Settings bật Gameplay. URP2DSceneTemplate nằm trong Settings. Player và Tree là hai prefab hiện có. Welcome2DScript chỉ mở trang giới thiệu Unity.
 
 ## Phân hệ dự kiến trong Assets/Scripts
 
@@ -43,3 +43,20 @@ Scene Gameplay giữ Main Camera và Global Light 2D từ SampleScene. Dùng cù
 Hai prefab đặt tại Assets/Prefabs/Environment/Tree.prefab và Assets/Prefabs/Player/Player.prefab. Nhấp đúp prefab để chỉnh tất cả instance. Đổi một instance riêng trong Hierarchy sẽ tạo override. Không cần Unpack.
 
 Thứ tự Sorting Layer sau Default là Sky, Distant, Trees, Boss, Ground, Items, Player, Foreground. Cấu hình ảnh Sprite (2D and UI), Single, 100 pixels/unit. Tên các nút được công cụ Assets/Editor/SpringMapCheck.cs dùng để tìm tham chiếu. Công cụ chỉ chạy trong Editor. Bật Gizmos ở Scene View để xem mốc, dùng Apple Harvest → Validate Spring Map để kiểm tra.
+
+## Mốc 3 · Player
+
+Mở Assets/Prefabs/Player/Player.prefab trong Prefab Mode. Gameplay đã dùng prefab này. Các thành phần sau được gắn sẵn.
+
+| Vị trí | Inspector | Mục đích |
+|---|---|---|
+| Player | Rigidbody2D Kinematic, Interpolate, Gravity Scale 0, Freeze Position Y và Rotation Z | Di chuyển ngang bằng MovePosition, giữ chân ở Y = −3,8 |
+| Player | Player Controller, Move Speed 7, Half Width 0,96 | Tốc độ mỗi giây và khoảng chừa ở mép màn hình cho cả giỏ |
+| Player | Dash Distance 3, Dash Duration 0,18, Dash Cooldown 3 | Nhấn Space để lướt theo hướng đang nhìn, không miễn sát thương |
+| Player | Player Health, Max HP 3, Invincible Time 1, Character trỏ đến SpriteRenderer của CharacterSprite | Theo dõi Current HP khi chơi. TakeDamage trừ 1 HP và tô đỏ nhân vật, Heal hồi 1 HP khi còn sống |
+| Player/Basket | Layer Catch, BoxCollider2D Is Trigger, Size (1,06, 0,16), Offset (0, 0,12) | Vùng hứng ở miệng giỏ |
+| Player/HurtCollider | Layer PlayerHurt, CapsuleCollider2D Is Trigger, Size (0,72, 1,74), local Position (−0,27, 0,87) | Vùng nhận đòn trên thân |
+
+Ở 16:9, nửa khung hình rộng 5 × 16 / 9 ≈ 8,89. Trừ 0,96 cho người và giỏ, X của gốc Player nằm trong khoảng ±7,93. Khi thay hình, cần kiểm tra lại Half Width và cả hai collider. Physics Layer Catch và PlayerHurt dùng cho va chạm, khác Sorting Layer Player dùng để hiển thị.
+
+Hai trigger chỉ đánh dấu vùng tiếp xúc. Vật phẩm, xử lý bom chạm giỏ hoặc thân đúng một lần và BasketController thuộc mốc 4. Chưa có hoạt ảnh chạy hoặc giao diện máu.

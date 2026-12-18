@@ -1,5 +1,19 @@
 # Báo cáo kiểm thử · 18/12/2026
 
+## Mốc 3 · Nhân vật
+
+Unity 6000.6.2f1, Gameplay, Play Mode trong bản sao, tỷ lệ 16:9, thời gian mô phỏng 0,02 giây mỗi khung. Vì cửa sổ chạy nền không giữ trạng thái bàn phím, bài thử đặt trạng thái thiết bị ảo bằng InputState.Change trước Update. Gọi TakeDamage và Heal trực tiếp. Đã so khớp 9 tệp gồm scene, prefab, cấu hình layer, script và metadata với dự án chính. Nhật ký cục bộ nằm tại Logs/PlayerPlayMode.log.
+
+| Nhóm | Kiểm tra | Thực tế | Kết quả |
+|---|---|---|---|
+| M3-01 | 3 HP và hai trigger đúng layer | Catch 7, PlayerHurt 6 | PASS |
+| M3-02 | A/D, hai mũi tên, giỏ đổi hướng, biên và trục Y | A đi −1,68 trong 0,24 giây, biên ±7,93, Y = −3,80 | PASS |
+| M3-03 | Space đứng yên, hồi chiêu, lướt sát biên, lướt lại | Quãng đường 2,999999 khi đủ chỗ, chặn lần nhấn sớm, lướt lại được sau hồi chiêu | PASS |
+| M3-04 | Hai lần mất máu trong Dash, thử lại sau 1 giây, hồi máu và cạn HP | 3 → 2 → 2 → 1, hồi tối đa 3, dừng ở 0 | PASS |
+| M3-05 | Phím vật lý trong Editor chính, bom va vào giỏ và thân | Chưa thử trực tiếp, bom thuộc mốc 4 | NOT RUN |
+
+Tổng cộng 14 điều kiện tự động đạt trong lần chạy cuối. Kiểm tra map mốc 2 cũng đạt. Để thử tay, xem README mục Chạy thử và trình bày mốc 3.
+
 ## Mốc 2 · Vườn xuân
 
 Chạy Unity 6000.6.2f1 ở chế độ batch trong bản sao dự án để giữ phiên Editor chính mở. Mở lại Gameplay sau khi lưu. Dùng Apple Harvest → Validate Spring Map để chạy lại kiểm tra tại vị trí hiện tại.

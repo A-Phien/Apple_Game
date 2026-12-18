@@ -1,0 +1,78 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(Rigidbody2D), typeof(PlayerHealth))]
+public class PlayerController : MonoBehaviour
+{
+    [SerializeField] float moveSpeed = 7f;
+    [SerializeField] float halfWidth = 0.96f; // Tính cả phần giỏ nhô ra.
+
+    [Header("Dash")]
+    [SerializeField] float dashDistance = 3f;
+    [SerializeField, Min(0.01f)] float dashDuration = 0.18f;
+    [SerializeField] float dashCooldown = 3f;
+
+    Rigidbody2D body;
+    PlayerHealth health;
+    Camera mainCamera;
+    int direction;
+    int facing = 1;
+    float dashTimeLeft;
+    float nextDashTime;
+
+    void Awake()
+    {
+        body = GetComponent<Rigidbody2D>();
+        health = GetComponent<PlayerHealth>();
+        mainCamera = Camera.main;
+    }
+
+    void Update()
+    {
+        // Giữ nguyên hướng khi đang lướt.
+        if (dashTimeLeft > 0 || Time.timeScale == 0 || health.HP == 0) return;
+
+        direction = 0;
+        Keyboard keys = Keyboard.current;
+        if (keys == null) return;
+
+        if (keys.aKey.isPressed || keys.leftArrowKey.isPressed) direction--;
+        if (keys.dKey.isPressed || keys.rightArrowKey.isPressed) direction++;
+
+        // Lật cả người và giỏ cùng lúc.
+        if (direction != 0)
+        {
+            facing = direction;
+            transform.localScale = new Vector3(facing, 1, 1);
+        }
+
+        if (keys.spaceKey.wasPressedThisFrame && Time.time >= nextDashTime)
+        {
+            dashTimeLeft = dashDuration;
+            nextDashTime = Time.time + dashCooldown;
+        }
+    }
+
+    void FixedUpdate()
+    {
+        if (health.HP == 0) return;
+
+        float step = direction * moveSpeed * Time.fixedDeltaTime;
+        if (dashTimeLeft > 0)
+        {
+            // Bước cuối chỉ dùng thời gian còn lại để không lướt quá xa.
+            float dt = Mathf.Min(Time.fixedDeltaTime, dashTimeLeft);
+            step = facing * (dashDistance / dashDuration) * dt;
+            dashTimeLeft -= dt;
+            if (dashTimeLeft < 0.00001f) dashTimeLeft = 0;
+        }
+
+        // Giữ người và giỏ trong hai mép camera, chỉ thay đổi X.
+        float limit = mainCamera.orthographicSize * mainCamera.aspect - halfWidth;
+        float center = mainCamera.transform.position.x;
+        Vector2 position = body.position;
+        position.x = Mathf.Clamp(position.x + step, center - limit, center + limit);
+        body.MovePosition(position);
+    }
+}
+
