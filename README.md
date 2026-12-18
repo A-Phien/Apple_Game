@@ -2,7 +2,7 @@
 
 Đồ án Unity 2D của A Phiên cho Windows PC, khung hình 16:9, mục tiêu 1920 × 1080. [GDD V2.0](Apple_Harvest_Magical_Orchard_GDD_V2.docx) là đặc tả chính thức. V2 được ưu tiên khi có khác biệt với V1.
 
-**Mốc 3/15 · Nhân vật.** Mở Gameplay, bấm Play và nhấp vào cửa sổ Game để điều khiển. Táo rơi thuộc mốc 4.
+**Mốc 4/15 · Thu hoạch.** Mở Gameplay, bấm Play và nhấp vào cửa sổ Game để điều khiển. Vật phẩm bắt đầu rơi sau 1,4 giây.
 
 ## Mở và kiểm tra trong Unity
 
@@ -11,6 +11,18 @@
 3. Chọn Game View 16:9 hoặc 1920 × 1080. Trong Scene View bật Gizmos để xem chín vòng tròn xanh dưới tán và hai đường đánh dấu mặt đất, vùng thu hồi.
 4. Chọn **Apple Harvest → Validate Spring Map**. Xem kết quả trong Window → General → Console. Thông báo thành công bắt đầu bằng `Spring map PASS`.
 5. Các prefab đã được đặt sẵn. Xem [hướng dẫn Inspector](ARCHITECTURE.md) trước khi sửa. Giữ nguyên Input System Package (New).
+
+## Chạy thử và trình bày mốc 4
+
+1. Mở lại Gameplay nếu Unity đang giữ phiên bản scene cũ. Chọn **Harvest** trong Hierarchy để xem **Score** và **Combo** trong Inspector khi chơi. Chọn **Player → Player Health** để xem **Current HP**. HUD và màn hình kết quả thuộc mốc 5.
+2. Dùng A/D hoặc ←/→ và Space. Đưa miệng giỏ đến dưới quả táo. Táo chạm người vẫn có thể rơi xuống đất. Bom chạm giỏ hoặc người đều gây sát thương.
+3. Hứng liên tiếp 5 táo tốt để thấy điểm quả thứ 5 được nhân 1,5. Né bom và táo tím. Hứng tim để hồi máu. Khi hết máu, dừng Play rồi bấm Play lại.
+
+### Giải thích trước lớp
+
+“Em lưu thông số của mỗi loại vật phẩm trong một tệp dữ liệu. Trò chơi bốc thăm theo trọng số, chọn một điểm trên cây rồi lấy một vật đang rảnh để thả xuống. Khi vật chạm giỏ hoặc rơi xuống đất, em đánh dấu nó đã được xử lý trước khi tính điểm hoặc trừ máu. Nhờ vậy một quả bom chạm cả giỏ và người cũng chỉ được tính một lần. Sau đó em ẩn vật để dùng lại.”
+
+Đọc lần lượt [ItemData](Assets/Scripts/Items/ItemData.cs), [ItemSpawner](Assets/Scripts/Items/ItemSpawner.cs), [FallingItem](Assets/Scripts/Items/FallingItem.cs) và [HarvestScore](Assets/Scripts/Progress/HarvestScore.cs).
 
 ## Chạy thử và trình bày mốc 3
 
@@ -28,7 +40,7 @@ Xem [PlayerController](Assets/Scripts/Player/PlayerController.cs) và [PlayerHea
 ## Tài liệu dự án
 
 - [Luật chơi và phạm vi MVP](GAME_DESIGN.md)
-- [Kiến trúc và hướng dẫn Inspector cho mốc 2](ARCHITECTURE.md)
+- [Kiến trúc và hướng dẫn Inspector](ARCHITECTURE.md)
 - [Tiến độ 15 mốc](PROJECT_PROGRESS.md)
 - [Kết quả kiểm tra](TEST_REPORT.md)
 - [Nguồn tài nguyên](ASSET_CREDITS.md)

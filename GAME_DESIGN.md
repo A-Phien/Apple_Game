@@ -6,6 +6,8 @@ Mốc 3 dùng A/D hoặc ←/→ để di chuyển, Space để lướt 3 đơn 
 
 Nguồn chi tiết là [GDD V2](Apple_Harvest_Magical_Orchard_GDD_V2.docx), mục 1–15. Các giá trị dưới đây là cấu hình khởi điểm, chưa qua chơi thử.
 
+Mốc 4 áp dụng luật thu hoạch mùa xuân. Đỏ, xanh, vàng, táo hỏng, bom và tim có trọng số 50, 20, 5, 10, 7 và 3 trên tổng 95. Táo xanh rơi nhanh gấp 1,25 lần và bom gấp 1,1 lần tốc độ cơ sở. Combo chỉ nhân điểm táo tốt. Tim giữ nguyên chuỗi. Bỏ lỡ táo tốt trong thời gian miễn sát thương vẫn mất chuỗi. XP và mana mới là dữ liệu cấu hình. Hết HP thì ngừng thả và dọn vật phẩm còn lại.
+
 ## Một ván chơi
 
 1. Bắt đầu cấp 1, 3/3 HP, 0 điểm, XP, combo và mana. Thu hoạch 60 giây. Chỉ di chuyển ngang, tốc độ cơ sở 7 đơn vị/giây.

@@ -1,5 +1,20 @@
 # Báo cáo kiểm thử · 18/12/2026
 
+## Mốc 4 · Thu hoạch
+
+Unity 6000.6.2f1, Play Mode 16:9 trong bản sao dự án. Lần đầu thiếu liên kết dữ liệu khi mở lại scene. Đã nạp lại sáu asset, gắn vào Items, lưu và mở lại. Lần cuối đạt 18/18 kiểm tra. Đã đối chiếu 32 tệp với dự án chính. Nhật ký cục bộ ở Logs/HarvestPlayMode.log. Mã thử tạm ở Logs/M4Tests.
+
+| Nhóm | Cách thử và kết quả | Trạng thái |
+|---|---|---|
+| Sinh | 24 đối tượng, chưa thả ở 1,3 giây, có vật rơi ở 1,46 giây | PASS |
+| Chọn vật và điểm | 9.500 lượt với seed 421 cho 4.958 đỏ, 2.050 xanh, 475 vàng, 1.008 hỏng, 709 bom và 300 tim. Vị trí đúng vùng, không vượt khoảng cách đặt cho hai quả tốt liên tiếp | PASS |
+| Hứng | Thả lần lượt đỏ, xanh, vàng qua giỏ bằng cùng một đối tượng. Điểm 10 → 30 → 80. Kiểm tra tốc độ xanh. Táo hỏng còn 60, trừ tiếp dừng ở 0 | PASS |
+| Combo | Gọi Resolve cho 20 táo đỏ, kiểm tra từng mức nhân và tổng 345 | PASS |
+| Bỏ lỡ | Bom rơi qua vùng thu hồi giữ HP và chuỗi. Táo qua thân rồi chạm vùng thu hồi trừ 1 HP. Bỏ lỡ khi miễn thương chỉ mất chuỗi | PASS |
+| Hồi và sát thương | Tim hồi 1, giữ chuỗi. Bom chạm thân hoặc giỏ gây sát thương. HP về 0 dừng sinh và dọn vật đang rơi | PASS |
+
+Đã xem [ảnh 1920 × 1080](Docs/ItemsPreview.png) với sáu loại cùng hiện trong bài thử. Chưa chạy trực tiếp trên cửa sổ Unity chính, chưa kiểm thử bản build hoặc giai đoạn Boss.
+
 ## Mốc 3 · Nhân vật
 
 Unity 6000.6.2f1, Gameplay, Play Mode trong bản sao, tỷ lệ 16:9, thời gian mô phỏng 0,02 giây mỗi khung. Vì cửa sổ chạy nền không giữ trạng thái bàn phím, bài thử đặt trạng thái thiết bị ảo bằng InputState.Change trước Update. Gọi TakeDamage và Heal trực tiếp. Đã so khớp 9 tệp gồm scene, prefab, cấu hình layer, script và metadata với dự án chính. Nhật ký cục bộ nằm tại Logs/PlayerPlayMode.log.

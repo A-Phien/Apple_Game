@@ -1,5 +1,7 @@
 # Nguồn tài nguyên
 
+Mốc 4 dùng `Assets/Art/Items/SpringItems.png` do công cụ tạo ảnh OpenAI tạo cho dự án ngày 18/12/2026. Unity tách ảnh nền trong suốt thành 6 sprite theo lưới 3 × 2, mỗi ô 512 × 512, 720 pixel/đơn vị để phần hình nhìn thấy rộng khoảng nửa đơn vị. [Ảnh kiểm tra](Docs/ItemsPreview.png) do camera Unity chụp với sáu vật phẩm được đặt cùng lúc để đối chiếu.
+
 Mốc 3 dùng lại Farmer và Basket của mốc 2. Màu đỏ khi mất máu được tạo bằng SpriteRenderer.color. Không thêm ảnh hoặc âm thanh mới.
 
 | Tài nguyên | Nguồn | Trạng thái |

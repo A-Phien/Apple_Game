@@ -1,13 +1,13 @@
 # Tiến độ Apple Harvest
 
-**18/12/2026 · Mốc 3/15** — Đã kiểm tra nhân vật trong Play Mode. Xem [báo cáo](TEST_REPORT.md). Chờ xác nhận trước khi triển khai mốc 4.
+**18/12/2026 · Mốc 4/15** — Đã kiểm tra thu hoạch mùa xuân trong Play Mode. Xem [báo cáo](TEST_REPORT.md). Chờ xác nhận trước khi triển khai mốc 5.
 
 | Mốc | Đầu ra cần nghiệm thu | Trạng thái |
 |---|---|---|
 | 1 | Dự án mở được, xác định phạm vi, tài liệu nền và kế hoạch tài nguyên tạm | Hoàn thành |
 | 2 | Vườn xuân 16:9, ba cây, điểm sinh, biên và nhân vật tạm | Hoàn thành |
 | 3 | Di chuyển, giỏ, HP, Dash và giới hạn biên | Hoàn thành |
-| 4 | Sinh vật phẩm, hứng và bỏ lỡ đúng một lần | Chưa làm |
+| 4 | Sinh vật phẩm, hứng và bỏ lỡ đúng một lần | Hoàn thành |
 | 5 | Thu hoạch 60 giây, HUD, pause, thua và chơi lại | Chưa làm |
 | 6 | Boss 1000 HP, mana, R, đạn và chiến thắng | Chưa làm |
 | 7 | Apple Rain và Root Strike có cảnh báo, né được | Chưa làm |
@@ -19,6 +19,10 @@
 | 13 | Hình ảnh, hoạt ảnh, âm thanh và hiệu ứng | Chưa làm |
 | 14 | Kiểm thử hồi quy, cân bằng và đo hiệu năng | Chưa làm |
 | 15 | Bản Windows, mã nguồn, báo cáo, video và slide | Chưa làm |
+
+## Bàn giao mốc 4
+
+Gameplay đã có Harvest và trigger thu hồi. Thêm 4 script, 6 asset dữ liệu, 1 prefab dùng chung và 1 ảnh chứa 6 sprite. Xem [cách chơi](README.md) và [cấu hình Inspector](ARCHITECTURE.md). Mốc 5 sẽ thêm đồng hồ 60 giây, giao diện, tạm dừng, kết quả thua và chơi lại.
 
 ## Bàn giao mốc 3
 

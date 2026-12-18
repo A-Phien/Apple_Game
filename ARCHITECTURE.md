@@ -59,4 +59,18 @@ Mở Assets/Prefabs/Player/Player.prefab trong Prefab Mode. Gameplay đã dùng 
 
 Ở 16:9, nửa khung hình rộng 5 × 16 / 9 ≈ 8,89. Trừ 0,96 cho người và giỏ, X của gốc Player nằm trong khoảng ±7,93. Khi thay hình, cần kiểm tra lại Half Width và cả hai collider. Physics Layer Catch và PlayerHurt dùng cho va chạm, khác Sorting Layer Player dùng để hiển thị.
 
-Hai trigger chỉ đánh dấu vùng tiếp xúc. Vật phẩm, xử lý bom chạm giỏ hoặc thân đúng một lần và BasketController thuộc mốc 4. Chưa có hoạt ảnh chạy hoặc giao diện máu.
+## Mốc 4 · Vật phẩm
+
+Trong Gameplay, chọn **Harvest**. Các tham chiếu đã được gắn sẵn.
+
+| Vị trí | Cấu hình trong Inspector |
+|---|---|
+| Harvest → Item Spawner | Prefab trỏ đến Assets/Prefabs/Items/FallingItem.prefab, Harvest trỏ đến HarvestScore. Items có 6 asset, Spawn Points có 9 Transform dưới OrchardTrees |
+| Harvest → Harvest Score | Health trỏ đến PlayerHealth của Player. Score là tổng điểm, Combo là số quả tốt liên tiếp |
+| FallingItem prefab | Layer Item, SpriteRenderer thuộc Sorting Layer Items, Rigidbody2D Kinematic và CircleCollider2D Is Trigger bán kính 0,24. Image và Body trỏ tới thành phần cùng đối tượng |
+| EnvironmentRoot/DespawnZone | Layer Despawn, BoxCollider2D Is Trigger rộng 20, mép trên Y = −4,3 |
+| Assets/ScriptableObjects/Items | Chọn một asset để xem Sprite, Weight, Speed Multiplier, Points, XP và Mana. Dữ liệu này dùng chung, không chứa trạng thái từng lần rơi |
+
+ItemSpawner tạo sẵn 24 đối tượng con khi chơi. Cứ 1,4 giây, nó chọn một đối tượng đang tắt và gọi Drop. Tốc độ cơ sở 2,5 đơn vị/giây. Max Apple Gap = 5,2 giới hạn khoảng cách ngang giữa hai táo tốt liên tiếp, có thể chỉnh sau khi chơi thử.
+
+FallingItem xử lý cả ba vùng Catch, PlayerHurt và Despawn tại một nơi để tránh tính hai lần. Finish đánh dấu resolved, gọi HarvestScore.Resolve rồi tắt vật phẩm. Drop đặt lại cờ này cho lần sau. Giỏ hiện dùng trigger đã gắn ở mốc 3. Khi mở rộng sang Boss và XP, cần phân biệt giai đoạn trước khi áp dụng luật bỏ lỡ và phát sự kiện cho các hệ thống mới.

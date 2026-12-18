@@ -1,0 +1,87 @@
+using UnityEngine;
+using System.Collections.Generic;
+
+public class ItemSpawner : MonoBehaviour
+{
+    [SerializeField] FallingItem prefab;
+    [SerializeField] HarvestScore harvest;
+    [SerializeField] ItemData[] items;
+    [SerializeField] Transform[] spawnPoints;
+    [SerializeField, Min(0.1f)] float interval = 1.4f;
+    [SerializeField, Min(0.1f)] float fallSpeed = 2.5f;
+    [SerializeField, Min(1)] int poolSize = 24;
+
+    [SerializeField, Min(0)] float maxAppleGap = 5.2f;
+
+    FallingItem[] pool;
+    float timer;
+    Transform lastApple;
+    readonly List<Transform> choices = new List<Transform>();
+
+    void Start()
+    {
+        // Tạo sẵn một lần. Vật đã hứng hoặc rơi xuống đất sẽ được dùng lại.
+        pool = new FallingItem[poolSize];
+        for (int i = 0; i < pool.Length; i++)
+        {
+            pool[i] = Instantiate(prefab, transform);
+            pool[i].gameObject.SetActive(false);
+        }
+    }
+
+    void Update()
+    {
+        if (!harvest.IsAlive) return;
+        timer += Time.deltaTime;
+        if (timer < interval) return;
+
+        timer -= interval;
+        Spawn();
+    }
+
+    void Spawn()
+    {
+        ItemData item = PickItem();
+        if (item == null) return;
+
+        foreach (FallingItem drop in pool)
+        {
+            if (drop.gameObject.activeSelf) continue;
+
+            Transform point = PickPoint(item);
+            drop.Drop(item, point.position, fallSpeed, harvest);
+            return;
+        }
+    }
+
+    Transform PickPoint(ItemData item)
+    {
+        // Tránh thả hai táo tốt liên tiếp ở hai đầu màn hình.
+        choices.Clear();
+        foreach (Transform point in spawnPoints)
+        {
+            if (lastApple == null || item.type != ItemType.Apple ||
+                Mathf.Abs(point.position.x - lastApple.position.x) <= maxAppleGap)
+                choices.Add(point);
+        }
+
+        Transform chosen = choices[Random.Range(0, choices.Count)];
+        lastApple = item.type == ItemType.Apple ? chosen : null;
+        return chosen;
+    }
+
+    ItemData PickItem()
+    {
+        int total = 0;
+        foreach (ItemData item in items) total += item.weight;
+
+        // Mỗi vật phẩm chiếm một đoạn số dài bằng trọng số của nó.
+        int roll = Random.Range(0, total);
+        foreach (ItemData item in items)
+        {
+            if (roll < item.weight) return item;
+            roll -= item.weight;
+        }
+        return null;
+    }
+}
