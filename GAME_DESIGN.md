@@ -1,0 +1,41 @@
+# Luật chơi · GDD V2.0
+
+Nguồn chi tiết là [GDD V2](Apple_Harvest_Magical_Orchard_GDD_V2.docx), mục 1–15. Các giá trị dưới đây là cấu hình khởi điểm, chưa qua chơi thử.
+
+## Một ván chơi
+
+1. Bắt đầu cấp 1, 3/3 HP, 0 điểm, XP, combo và mana. Thu hoạch 60 giây. Chỉ di chuyển ngang, tốc độ cơ sở 7 đơn vị/giây.
+2. Ngừng sinh vật phẩm, chờ tối đa 3 giây rồi dọn phần còn lại không phạt. Báo trước Boss 2 giây.
+3. Bắt đầu trận Boss với 0 mana. Hứng táo để nạp mana. R tiêu 100 mana, tạo một đạn tự tìm điểm trúng trên Boss và gây 100 sát thương khi chạm. Thời lượng 60–120 giây là dự kiến.
+4. Hạ Boss cộng 500 × số thứ tự mùa, dừng nguy hiểm, hiện kết quả mùa 2 giây và hồi 1 HP có giới hạn. Giữ HP, XP, cấp, điểm và nâng cấp. Đặt lại mana, đòn Boss, khiên và hồi chiêu. Hạ Boss đông khi còn sống để thắng.
+5. HP về 0 thì thua, kể cả khi Boss chết cùng lúc. Kết thúc ván mới ghi thưởng một lần. Thoát giữa ván không nhận tiền.
+
+## Vật phẩm và tiến trình
+
+| Vật phẩm | Điểm / XP | Mana khi đánh Boss | Hiệu ứng |
+|---|---|---|---|
+| Đỏ, xanh, vàng | Mỗi chỉ số lần lượt 10, 20, 50 | 10, 20, 50 | Tăng combo trước khi tính điểm |
+| Táo hỏng | −20 / 0 | −20 | Mất combo |
+| Bom | 0 / 0 | 0 | Mất 1 HP và combo |
+| Tim | 0 / 0 | 0 | Hồi 1 HP trong giới hạn |
+| Slow, Magnet | 0 / 0 | 0 | Từ mùa hè, làm chậm hoặc hút táo tốt 5 giây |
+| Táo ánh sáng | 15 / 15 | 0 | Chỉ sinh khi có khiên, cộng 1 điểm phá khiên |
+
+Bỏ lỡ táo tốt mất combo ở cả hai giai đoạn, chỉ mất 1 HP khi thu hoạch. Sau khi mất HP được miễn sát thương 1 giây. Bỏ qua vật xấu hoặc vật phẩm hỗ trợ không bị phạt. Điểm và mana không âm.
+
+Combo 1–4, 5–9, 10–19 và từ 20 lần lượt nhân điểm ×1, ×1,5, ×2 và ×3. XP tính riêng. Cần 100 XP cho cấp 2 rồi tăng yêu cầu thêm 50 mỗi cấp. Giữ XP dư, xếp hàng từng lượt chọn. Tạm dừng để chọn 1 trong tối đa 3 thẻ khác nhau còn hợp lệ. Nếu hết thẻ, cộng 100 điểm. Trọng số Common/Rare/Epic là 70/25/5. Xem mục 12 của GDD cho đủ 20 thẻ và giới hạn.
+
+## Từ MVP đến chiến dịch
+
+Mốc 8 phải chơi được mùa xuân từ đầu đến kết quả, có Dash, R, Apple Rain, Root Strike, ít nhất 6 thẻ trong tập nâng cấp, tạm dừng và chơi lại. Mốc 9 bổ sung Q hút trong 3 giây, E giảm một nửa tốc độ vật phẩm trong 3 giây. Hồi chiêu Space/Q/E/R lần lượt là 3/12/15/0,5 giây.
+
+| Mùa | Khoảng sinh thu hoạch / Boss (giây) | Tốc độ rơi | Môi trường | Boss / HP |
+|---|---|---|---|---|
+| Xuân | 1,4 / 1,0 | ×1 | Gió nhẹ | Hắc Ám / 1000 |
+| Hè | 1,2 / 0,9 | ×1,15 | Sét | Lôi Điện / 1200 |
+| Thu | 1,05 / 0,85 | ×1,3 | Thêm táo tốt và tăng trọng số vàng | Hoàng Kim / 1400 |
+| Đông | 0,9 / 0,8 | ×1,45 | Mặt đất trơn | Băng Giá / 1600 |
+
+Bản đầy đủ đổi hành vi Boss ở 70% và 40% HP. Thêm Magic Storm và Dark Shield theo biến thể. Khiên bật một lần, khóa R và chặn đạn đang bay. Hứng 3 táo ánh sáng để phá khiên ở chỉ số cơ sở. Tắt thời tiết gây sát thương độc lập trong trận Boss.
+
+Tiền cuối ván bằng phần nguyên của điểm chia 100, cộng 20 mỗi Boss và 50 nếu thắng. Lưu tiền, kỷ lục, mở khóa, trang bị và cài đặt. Cấp và thẻ đặt lại mỗi ván. Endless là tùy chọn sau chiến dịch.

@@ -1,0 +1,34 @@
+# Unity generated data and local preferences
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ee]xported[Oo]bj/
+
+# Generated IDE files
+/.vs/
+/.idea/
+/*.csproj
+/*.sln
+/*.slnx
+/*.user
+/*.userprefs
+/*.suo
+/*.pidb
+/*.booproj
+/*.unityproj
+
+# Local, temporary and signing files
+~$*
+Thumbs.db
+.DS_Store
+*.keystore
+*.jks
+*.pfx
+.env
+.env.local
