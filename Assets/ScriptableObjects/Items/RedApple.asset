@@ -15,6 +15,7 @@ MonoBehaviour:
   type: 0
   sprite: {fileID: 1422552936, guid: ae036d63d4e7708448a199387600cee9, type: 3}
   weight: 50
+  bossWeight: 45
   speedMultiplier: 1
   points: 10
   xp: 10

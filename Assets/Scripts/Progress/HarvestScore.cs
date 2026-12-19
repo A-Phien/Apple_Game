@@ -3,6 +3,8 @@ using UnityEngine;
 public class HarvestScore : MonoBehaviour
 {
     [SerializeField] PlayerHealth health;
+    [SerializeField] GameManager game;
+    [SerializeField] ManaManager mana;
     [SerializeField] int score;
     [SerializeField] int combo;
 
@@ -12,7 +14,8 @@ public class HarvestScore : MonoBehaviour
 
     public void Resolve(ItemData item, bool caught)
     {
-        if (!IsAlive) return;
+        if (!IsAlive || game.State != GameState.Running) return;
+        bool fighting = game.Phase == RunPhase.BossFight;
 
         // Chỉ phạt khi bỏ lỡ táo tốt trong lúc thu hoạch.
         if (!caught)
@@ -20,10 +23,12 @@ public class HarvestScore : MonoBehaviour
             if (item.type == ItemType.Apple)
             {
                 combo = 0;
-                health.TakeDamage();
+                if (!fighting) health.TakeDamage();
             }
             return;
         }
+
+        if (fighting) mana.AddMana(item.mana);
 
         switch (item.type)
         {
@@ -43,6 +48,12 @@ public class HarvestScore : MonoBehaviour
                 health.Heal();
                 break;
         }
+    }
+
+    public void RewardBoss(int points)
+    {
+        score += points;
+        health.Heal();
     }
 
     float ComboMultiplier()

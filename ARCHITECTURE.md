@@ -1,5 +1,21 @@
 # Kiến trúc Unity 2D
 
+## Mốc 6 · Boss mùa xuân
+
+Mở Gameplay trong Unity. Tất cả tham chiếu đã được gắn sẵn. BossRoot tắt khi mở scene để chờ GameManager chuyển giai đoạn.
+
+| Chọn trong Hierarchy | Cấu hình trong Inspector |
+|---|---|
+| GameManager | Boss trỏ đến BossRoot, Mana đến Combat, Orchard đến OrchardTrees, Sky đến nền Valley. Intro Duration = 2 giây, Boss Reward = 500 |
+| BossRoot | Prefab DarkTree, BossHealth có Max HP = 1000, AncientTree ở Sorting Layer Boss, không có collider cản người chơi |
+| BossRoot → BossSpawnPoints | 8 Transform từ X = −7 đến 7, Y từ 2,55 đến 3,15. BossHitPoint đặt ở mặt cây |
+| Player → Basket → CastPoint | Điểm xuất phát của đạn, đi theo giỏ khi đổi hướng. ReadyGlow bật khi có thể bắn |
+| Combat | ManaManager tham chiếu Boss, CastPoint, ReadyGlow và prefab PurificationShot. Mana tối đa 100, tiêu 100, sát thương 100, hồi 0,5 giây. Chỉ đặt đạn làm con của Combat |
+| Harvest | ItemSpawner chuyển sang 8 điểm mới và Boss Interval = 1 giây. Mỗi ItemData có Weight và Boss Weight riêng |
+| Canvas | BossHUD điều khiển thanh máu, bảng cảnh báo, thanh mana và hướng dẫn R. HarvestHUD tiếp tục quản lý tim, điểm, Combo, Dash và kết quả |
+
+GameState điều khiển chạy, tạm dừng và kết thúc. RunPhase theo dõi Harvest → BossIntro → BossFight → Victory hoặc GameOver. Esc không đổi RunPhase. Trong BossFight, HarvestScore chuyển giá trị mana của vật hứng được cho ManaManager. Đạn dùng Vector3.MoveTowards với tốc độ 16 đơn vị/giây. BossHealth dùng HashSet để ghi nhớ mã đạn đã trúng. LateUpdate kiểm tra kết quả sau khi đạn cập nhật vị trí. Khi chơi lại, scene mới khởi tạo lại máu, mã đạn và điểm.
+
 ## Mốc 5 · Inspector của Gameplay
 
 Các GameObject đã được gắn sẵn trong scene. Không cần tạo thêm Canvas hoặc EventSystem.

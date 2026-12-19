@@ -1,5 +1,19 @@
 # Báo cáo kiểm thử
 
+## Mốc 6 · 19/12/2026
+
+Unity 6000.6.2f1, Play Mode trong bản sao dự án, Direct3D 11. Lần chạy cuối đạt 30 điều kiện tự động. Đã đối chiếu 35 tệp với dự án chính. Nhật ký và mã thử tạm trong Logs/M6Tests.
+
+| Nhóm | Kết quả quan sát | Trạng thái |
+|---|---|---|
+| Thu hoạch và chuyển cảnh | Bỏ lỡ táo tốt trừ HP, chưa nạp mana. Ngưng sinh, dọn vật còn lại, cảnh báo khoảng 2 giây, Boss 1000 HP và 8 điểm sinh | PASS |
+| Trận Boss | Vật phẩm rơi từ tán mới. Giỏ hứng vàng nhận 50 mana, bỏ lỡ táo chỉ mất Combo. Táo tím trừ 20, kiểm tra giới hạn 0 và 100 | PASS |
+| R | Thiếu mana không bắn. Bắn từ X = −7,75, mana về 0 trước khi Boss mất máu. Tạm dừng giữ nguyên vị trí đạn. Nạp đầy rồi bắn quá sớm không bị trừ mana | PASS |
+| Sát thương | Lần đầu trúng còn 900 HP. Gọi lại với cùng mã đạn không mất thêm máu. Đủ 10 lần trúng thì hạ Boss | PASS |
+| Kết thúc | Cộng 500 điểm, hồi 1 HP, xóa đạn và mana, chơi lại về mùa xuân. Hết HP khi đạn còn bay thì thua và không thưởng | PASS |
+
+Bài thử dùng bàn phím mô phỏng, điều khiển việc sinh vật phẩm và gọi Resolve để tạo các tình huống xác định. Ảnh 1920 × 1080 có sắp sẵn vị trí táo. Chưa chơi trọn ván ngẫu nhiên bằng bàn phím thật hoặc chạy bản build Windows.
+
 ## Mốc 5 · 19/12/2026
 
 Unity 6000.6.2f1, Play Mode trên bản sao dự án, Direct3D 11. Lần cuối đạt 32 điều kiện tự động gồm cả các lần kiểm tra liên kết và vùng bấm. Đã đối chiếu 77 tệp với dự án chính. Nhật ký và mã thử cục bộ trong Logs/M5Tests.

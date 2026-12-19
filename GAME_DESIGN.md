@@ -1,5 +1,7 @@
 # Luật chơi · GDD V2.0
 
+Mốc 6 thay bảng hoàn tất thu hoạch của mốc 5 bằng Cổ Thụ Hắc Ám. Sau cảnh báo 2 giây, mỗi giây sinh một vật phẩm từ tán Boss. Trọng số đỏ, xanh, vàng, hỏng, bom, tim lần lượt là 45, 23, 8, 10, 8, 2. Bỏ lỡ táo tốt chỉ mất Combo khi đánh Boss. Bom vẫn gây sát thương. R tiêu 100 mana cho một đạn tự tìm mục tiêu, chỉ gây 100 sát thương khi chạm Boss. Hạ Boss thưởng 500 điểm và hồi 1 HP trong giới hạn. Bản một mùa dừng ở chiến thắng mùa xuân. Các đòn chủ động của Boss thuộc mốc 7.
+
 Mốc 5 bắt đầu ngay ở mùa xuân với 60 giây. Đồng hồ chuyển sang màu cam ở 10 giây cuối. Esc tạm dừng hoặc tiếp tục. Nếu hết HP cùng lúc hết giờ, người chơi thua. Khi hết giờ, không tạo thêm vật phẩm, vẫn có thể hứng hoặc bỏ lỡ vật đang rơi tối đa 3 giây. Dọn phần còn lại không phạt. Bảng “Thu hoạch hoàn tất!” tạm kết thúc lượt tại đây, chưa tính chiến thắng mùa hoặc thưởng tiền. Mốc 6 sẽ nối sang giới thiệu Boss.
 
 Mốc 2 hiện thực bố cục mục 5 trong [Gameplay](Assets/Scenes/Gameplay.unity). Chín điểm sinh có X từ −6,68 đến 6,68 và Y từ 2,62 đến 3,18. Chân nhân vật ở Y = −3,8.

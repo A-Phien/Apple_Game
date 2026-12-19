@@ -13,6 +13,8 @@ public class ItemSpawner : MonoBehaviour
 
     [SerializeField, Min(0)] float maxAppleGap = 5.2f;
 
+    [SerializeField, Min(0.1f)] float bossInterval = 1f;
+    bool bossFight;
     FallingItem[] pool;
     float timer;
     Transform lastApple;
@@ -37,6 +39,16 @@ public class ItemSpawner : MonoBehaviour
 
         timer -= interval;
         Spawn();
+    }
+
+    public void StartBoss(Transform[] points)
+    {
+        bossFight = true;
+        spawnPoints = points;
+        interval = bossInterval;
+        timer = 0;
+        lastApple = null;
+        enabled = true;
     }
 
     void Spawn()
@@ -73,14 +85,15 @@ public class ItemSpawner : MonoBehaviour
     ItemData PickItem()
     {
         int total = 0;
-        foreach (ItemData item in items) total += item.weight;
+        foreach (ItemData item in items) total += bossFight ? item.bossWeight : item.weight;
 
         // Mỗi vật phẩm chiếm một đoạn số dài bằng trọng số của nó.
         int roll = Random.Range(0, total);
         foreach (ItemData item in items)
         {
-            if (roll < item.weight) return item;
-            roll -= item.weight;
+            int weight = bossFight ? item.bossWeight : item.weight;
+            if (roll < weight) return item;
+            roll -= weight;
         }
         return null;
     }

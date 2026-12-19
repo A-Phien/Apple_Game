@@ -1,5 +1,10 @@
 # Nguồn tài nguyên
 
+## Mốc 6 · 19/12/2026
+
+- `Assets/Art/Bosses/DarkTree.png` là sprite nền trong suốt tạo cho dự án bằng công cụ tạo ảnh OpenAI từ mô tả bằng chữ.
+- `Assets/Art/Bosses/Purification.png` là ánh sáng hình sao dựng bằng công thức trong Unity, dùng cho giỏ và đạn. `Assets/Art/UI/Solid.png` là ô trắng dùng tô thanh máu và mana. Giao diện dùng lại font và khung mốc 5. Nền Valley đổi màu bằng SpriteRenderer.
+
 ## Mốc 5 · 19/12/2026
 
 - Unity uGUI 2.6.0 cung cấp tài nguyên TextMesh Pro trong `Assets/TextMesh Pro`. Font Liberation Sans đi kèm [giấy phép SIL Open Font License](Assets/TextMesh%20Pro/Fonts/LiberationSans%20-%20OFL.txt).

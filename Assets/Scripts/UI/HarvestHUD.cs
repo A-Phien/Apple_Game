@@ -68,7 +68,7 @@ public class HarvestHUD : MonoBehaviour
     public void ShowResult(bool survived)
     {
         ShowPause(false);
-        resultTitle.text = survived ? "Thu hoạch hoàn tất!" : "Hết máu!";
+        resultTitle.text = survived ? "Chiến thắng mùa xuân!" : "Hết máu!";
         resultScore.SetText("Điểm của bạn: {0}", harvest.Score);
         resultPanel.SetActive(true);
     }

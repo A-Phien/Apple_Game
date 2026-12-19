@@ -1,6 +1,6 @@
 # Tiến độ Apple Harvest
 
-**19/12/2026 · Mốc 5/15** — Đã kiểm tra lượt thu hoạch, HUD, tạm dừng và chơi lại trong Play Mode. Xem [báo cáo](TEST_REPORT.md). Chờ xác nhận trước khi triển khai mốc 6.
+**19/12/2026 · Mốc 6/15** — Đã kiểm tra chuyển giai đoạn, nạp mana, bắn R và chiến thắng mùa xuân. Xem [báo cáo](TEST_REPORT.md). Chờ xác nhận trước khi triển khai mốc 7.
 
 | Mốc | Đầu ra cần nghiệm thu | Trạng thái |
 |---|---|---|
@@ -9,7 +9,7 @@
 | 3 | Di chuyển, giỏ, HP, Dash và giới hạn biên | Hoàn thành |
 | 4 | Sinh vật phẩm, hứng và bỏ lỡ đúng một lần | Hoàn thành |
 | 5 | Thu hoạch 60 giây, HUD, pause, thua và chơi lại | Hoàn thành |
-| 6 | Boss 1000 HP, mana, R, đạn và chiến thắng | Chưa làm |
+| 6 | Boss 1000 HP, mana, R, đạn và chiến thắng | Hoàn thành |
 | 7 | Apple Rain và Root Strike có cảnh báo, né được | Chưa làm |
 | 8 | XP và chọn thẻ, chơi trọn MVP mùa xuân | Chưa làm |
 | 9 | Q, E, 20 nâng cấp, vật phẩm hỗ trợ | Chưa làm |
@@ -19,6 +19,10 @@
 | 13 | Hình ảnh, hoạt ảnh, âm thanh và hiệu ứng | Chưa làm |
 | 14 | Kiểm thử hồi quy, cân bằng và đo hiệu năng | Chưa làm |
 | 15 | Bản Windows, mã nguồn, báo cáo, video và slide | Chưa làm |
+
+## Bàn giao mốc 6
+
+Gameplay dùng chung camera, người chơi và nhóm vật phẩm cho hai giai đoạn. Bổ sung hai prefab, bốn script và trọng số vật phẩm khi đánh Boss. Xem [cảnh báo](Docs/M6/M6Intro.png), [đầy mana](Docs/M6/M6Ready.png), [đạn bay](Docs/M6/M6Flying.png) và [chiến thắng](Docs/M6/M6Victory.png). Mốc 7 mới có Apple Rain và Root Strike.
 
 ## Bàn giao mốc 5
 

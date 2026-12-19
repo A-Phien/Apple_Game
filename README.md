@@ -2,7 +2,7 @@
 
 Đồ án Unity 2D của A Phiên cho Windows PC, khung hình 16:9, mục tiêu 1920 × 1080. [GDD V2.0](Apple_Harvest_Magical_Orchard_GDD_V2.docx) là đặc tả chính thức. V2 được ưu tiên khi có khác biệt với V1.
 
-**Mốc 5/15 · Lượt thu hoạch 60 giây.** Mở Gameplay, bấm Play và nhấp vào cửa sổ Game để điều khiển. Vật phẩm bắt đầu rơi sau 1,4 giây.
+**Mốc 6/15 · Cổ Thụ Hắc Ám.** Mở Gameplay, bấm Play và nhấp vào cửa sổ Game để điều khiển. Sống sót qua lượt thu hoạch để chiến đấu với Boss mùa xuân.
 
 ## Mở và kiểm tra trong Unity
 
@@ -12,11 +12,24 @@
 4. Chọn **Apple Harvest → Validate Spring Map**. Xem kết quả trong Window → General → Console. Thông báo thành công bắt đầu bằng `Spring map PASS`.
 5. Các prefab đã được đặt sẵn. Xem [hướng dẫn Inspector](ARCHITECTURE.md) trước khi sửa. Giữ nguyên Input System Package (New).
 
+## Chạy thử và trình bày mốc 6
+
+1. Sau 60 giây, chờ vật phẩm còn lại rơi xong và xem cảnh báo Boss trong 2 giây. Giữ nguyên điểm và HP. Mana bắt đầu ở 0.
+2. Hứng táo đỏ (+10), xanh (+20), vàng (+50). Ví dụ, một quả vàng, hai quả xanh và một quả đỏ nạp đủ 100 mana. Táo tím trừ 20 mana. Bỏ lỡ táo tốt trong trận Boss mất Combo nhưng giữ nguyên HP.
+3. Khi giỏ sáng, nhấn R một lần. Đạn tự bay đến mặt Boss. Theo dõi máu giảm từ 1.000 xuống 900 lúc trúng đích. Mười lần trúng sẽ kết thúc trận. Bom vẫn làm mất máu.
+4. Để thử nhanh trong Editor, chọn GameManager trước khi Play, đổi Harvest Duration thành 1 rồi chạy. Khi thử xong, đặt lại 60 trước khi lưu scene. Không cần thay đổi mã.
+
+### Giải thích trước lớp
+
+“Em dùng hai biến để phân biệt trò chơi đang ở giai đoạn nào và có đang tạm dừng hay không. Trong trận Boss, mỗi quả táo tốt nạp mana cho giỏ. Khi người chơi nhấn R, em kiểm tra mana và thời gian hồi. Nếu đủ điều kiện thì em trừ mana và tạo một viên đạn. Mỗi khung hình, đạn tiến về một điểm trên thân cây. Đến đích mới trừ máu Boss. Mỗi viên có mã riêng để tránh trừ hai lần.”
+
+Đọc [ManaManager](Assets/Scripts/Combat/ManaManager.cs), [PurificationShot](Assets/Scripts/Combat/PurificationShot.cs), [BossHealth](Assets/Scripts/Boss/BossHealth.cs) và [BossHUD](Assets/Scripts/UI/BossHUD.cs).
+
 ## Chạy thử và trình bày mốc 5
 
 1. Nhìn góc trái để xem tim, điểm và chuỗi Combo. Giữa phía trên là mùa và thời gian còn lại. Nhấn Space và xem thời gian hồi Lướt ở góc dưới bên phải.
 2. Khi táo đang rơi, nhấn Esc hoặc bấm nút tạm dừng góc trên bên phải. Bấm Tiếp tục hoặc Esc để chơi tiếp. Chọn Chơi lại sẽ mở hộp xác nhận. Quay lại giữ nguyên lượt đang tạm dừng.
-3. Hết máu thì lượt chơi dừng ngay. Nếu vẫn còn máu khi hết giờ, game ngừng thả vật phẩm và chờ tối đa 3 giây để xử lý vật còn rơi. Kết quả thu hoạch là điểm dừng tạm trước Boss ở mốc 6.
+3. Hết máu thì lượt chơi dừng ngay. Nếu vẫn còn máu khi hết giờ, game ngừng thả vật phẩm và chờ tối đa 3 giây để xử lý vật còn rơi rồi mới hiện Boss.
 4. Bấm Chơi lại trên bảng kết quả để bắt đầu với 3 HP, 0 điểm, 0 Combo và 60 giây.
 
 ### Giải thích trước lớp
