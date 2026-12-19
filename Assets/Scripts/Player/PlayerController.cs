@@ -20,6 +20,8 @@ public class PlayerController : MonoBehaviour
     float dashTimeLeft;
     float nextDashTime;
 
+    public float DashRemaining => Mathf.Max(0, nextDashTime - Time.time);
+
     void Awake()
     {
         body = GetComponent<Rigidbody2D>();

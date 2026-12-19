@@ -1,4 +1,22 @@
-# Báo cáo kiểm thử · 18/12/2026
+# Báo cáo kiểm thử
+
+## Mốc 5 · 19/12/2026
+
+Unity 6000.6.2f1, Play Mode trên bản sao dự án, Direct3D 11. Lần cuối đạt 32 điều kiện tự động gồm cả các lần kiểm tra liên kết và vùng bấm. Đã đối chiếu 77 tệp với dự án chính. Nhật ký và mã thử cục bộ trong Logs/M5Tests.
+
+| Nội dung | Cách thử và kết quả | Kết quả |
+|---|---|---|
+| Khởi tạo | Gần 60 giây, 3 HP, 0 điểm. Gọi Resolve 5 táo đỏ, HUD hiện 55 điểm, Combo 5. Có vật phẩm tự rơi | PASS |
+| Tạm dừng | Giả lập Esc giữa Dash. Thời gian, vị trí táo, hồi chiêu đứng yên, spawner tắt. Tiếp tục bằng nút và Esc | PASS |
+| Nút và xác nhận | Kiểm tra raycast ở tâm nút và gửi sự kiện click. Mở xác nhận, quay lại, chơi tiếp và khởi động lại | PASS |
+| Chơi lại | Sau tải lại scene, kiểm tra 3 HP, 0 điểm, đồng hồ, timeScale = 1, nhóm 24 vật phẩm | PASS |
+| Hết máu | Gọi TakeDamage ba lần cách nhau hơn một giây. Dừng lượt, dọn táo, hiển thị kết quả, thử lại được | PASS |
+| Hết giờ | Tắt sinh ngẫu nhiên để cô lập đồng hồ, mô phỏng 60 giây, thả một táo chậm. Hết thời gian chờ, dọn táo không trừ HP | PASS |
+| Trùng thời điểm | Mất HP cuối ngay trước bước cập nhật hết giờ. Kết quả là hết máu | PASS |
+
+Đã xem ảnh 1920 × 1080. Cảnh lưu dùng Screen Space Overlay. Khi chụp bằng camera, bài thử tạm chuyển Canvas sang Screen Space Camera. Kiểm tra thao tác liên tiếp thực hiện mỗi lần một khung hình sau khi bảng mới hiện. Chưa thử chuột vật lý ở Editor chính hoặc bản build Windows.
+
+## Các mốc ngày 18/12/2026
 
 ## Mốc 4 · Thu hoạch
 

@@ -1,5 +1,11 @@
 # Nguồn tài nguyên
 
+## Mốc 5 · 19/12/2026
+
+- Unity uGUI 2.6.0 cung cấp tài nguyên TextMesh Pro trong `Assets/TextMesh Pro`. Font Liberation Sans đi kèm [giấy phép SIL Open Font License](Assets/TextMesh%20Pro/Fonts/LiberationSans%20-%20OFL.txt).
+- `Assets/Art/UI/Orchard.asset` là atlas TextMesh Pro tạo từ Liberation Sans, gồm chữ tiếng Việt. `Round.png` là mặt nạ tròn dựng bằng công thức khoảng cách trong Unity để tạo các khung bo góc.
+- HUD dùng lại Heart và GoldenApple của mốc 4. Ảnh minh họa được chụp trong Play Mode với dữ liệu kiểm thử.
+
 Mốc 4 dùng `Assets/Art/Items/SpringItems.png` do công cụ tạo ảnh OpenAI tạo cho dự án ngày 18/12/2026. Unity tách ảnh nền trong suốt thành 6 sprite theo lưới 3 × 2, mỗi ô 512 × 512, 720 pixel/đơn vị để phần hình nhìn thấy rộng khoảng nửa đơn vị. [Ảnh kiểm tra](Docs/ItemsPreview.png) do camera Unity chụp với sáu vật phẩm được đặt cùng lúc để đối chiếu.
 
 Mốc 3 dùng lại Farmer và Basket của mốc 2. Màu đỏ khi mất máu được tạo bằng SpriteRenderer.color. Không thêm ảnh hoặc âm thanh mới.

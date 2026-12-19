@@ -1,5 +1,7 @@
 # Luật chơi · GDD V2.0
 
+Mốc 5 bắt đầu ngay ở mùa xuân với 60 giây. Đồng hồ chuyển sang màu cam ở 10 giây cuối. Esc tạm dừng hoặc tiếp tục. Nếu hết HP cùng lúc hết giờ, người chơi thua. Khi hết giờ, không tạo thêm vật phẩm, vẫn có thể hứng hoặc bỏ lỡ vật đang rơi tối đa 3 giây. Dọn phần còn lại không phạt. Bảng “Thu hoạch hoàn tất!” tạm kết thúc lượt tại đây, chưa tính chiến thắng mùa hoặc thưởng tiền. Mốc 6 sẽ nối sang giới thiệu Boss.
+
 Mốc 2 hiện thực bố cục mục 5 trong [Gameplay](Assets/Scenes/Gameplay.unity). Chín điểm sinh có X từ −6,68 đến 6,68 và Y từ 2,62 đến 3,18. Chân nhân vật ở Y = −3,8.
 
 Mốc 3 dùng A/D hoặc ←/→ để di chuyển, Space để lướt 3 đơn vị trong 0,18 giây theo hướng nhìn. Thời gian hồi 3 giây tính từ lúc bắt đầu. Lướt không miễn sát thương. Khi mất máu, nhân vật chuyển đỏ trong 1 giây miễn sát thương. Màu đỏ là hiệu ứng tạm để minh họa luật này khi chưa có hoạt ảnh.

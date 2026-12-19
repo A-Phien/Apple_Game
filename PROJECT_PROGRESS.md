@@ -1,6 +1,6 @@
 # Tiến độ Apple Harvest
 
-**18/12/2026 · Mốc 4/15** — Đã kiểm tra thu hoạch mùa xuân trong Play Mode. Xem [báo cáo](TEST_REPORT.md). Chờ xác nhận trước khi triển khai mốc 5.
+**19/12/2026 · Mốc 5/15** — Đã kiểm tra lượt thu hoạch, HUD, tạm dừng và chơi lại trong Play Mode. Xem [báo cáo](TEST_REPORT.md). Chờ xác nhận trước khi triển khai mốc 6.
 
 | Mốc | Đầu ra cần nghiệm thu | Trạng thái |
 |---|---|---|
@@ -8,7 +8,7 @@
 | 2 | Vườn xuân 16:9, ba cây, điểm sinh, biên và nhân vật tạm | Hoàn thành |
 | 3 | Di chuyển, giỏ, HP, Dash và giới hạn biên | Hoàn thành |
 | 4 | Sinh vật phẩm, hứng và bỏ lỡ đúng một lần | Hoàn thành |
-| 5 | Thu hoạch 60 giây, HUD, pause, thua và chơi lại | Chưa làm |
+| 5 | Thu hoạch 60 giây, HUD, pause, thua và chơi lại | Hoàn thành |
 | 6 | Boss 1000 HP, mana, R, đạn và chiến thắng | Chưa làm |
 | 7 | Apple Rain và Root Strike có cảnh báo, né được | Chưa làm |
 | 8 | XP và chọn thẻ, chơi trọn MVP mùa xuân | Chưa làm |
@@ -19,6 +19,10 @@
 | 13 | Hình ảnh, hoạt ảnh, âm thanh và hiệu ứng | Chưa làm |
 | 14 | Kiểm thử hồi quy, cân bằng và đo hiệu năng | Chưa làm |
 | 15 | Bản Windows, mã nguồn, báo cáo, video và slide | Chưa làm |
+
+## Bàn giao mốc 5
+
+Thêm GameManager, Canvas và EventSystem vào Gameplay. Hai script mới điều phối trạng thái và hiển thị HUD. PlayerController cung cấp thời gian hồi Lướt. Dùng TextMesh Pro cho giao diện tiếng Việt. [Ảnh gameplay](Docs/M5/HUD.png), [tạm dừng](Docs/M5/Pause.png), [xác nhận](Docs/M5/Confirm.png), [hết máu](Docs/M5/GameOver.png), [hết giờ](Docs/M5/Clear.png). Mốc 6 sẽ thay bảng hoàn tất thu hoạch bằng chuyển cảnh sang Boss.
 
 ## Bàn giao mốc 4
 

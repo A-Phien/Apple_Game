@@ -1,5 +1,21 @@
 # Kiến trúc Unity 2D
 
+## Mốc 5 · Inspector của Gameplay
+
+Các GameObject đã được gắn sẵn trong scene. Không cần tạo thêm Canvas hoặc EventSystem.
+
+| Chọn trong Hierarchy | Kiểm tra trong Inspector |
+|---|---|
+| GameManager | Game Manager tham chiếu ItemSpawner và HarvestScore của Harvest cùng HarvestHUD của Canvas. Harvest Duration = 60, Finish Delay = 3 (giây) |
+| Canvas | Screen Space Overlay, Canvas Scaler dùng Scale With Screen Size, 1920 × 1080, Match = 0,5. Graphic Raycaster nhận thao tác chuột |
+| Canvas → HarvestHUD | Ba tim, điểm và Combo ở trái, mùa và đồng hồ ở giữa, nút Pause góc phải, hồi Lướt ở dưới |
+| Canvas → pausePanel, confirmPanel, resultPanel | Các bảng ban đầu ẩn. Button → On Click liên kết trực tiếp với GameManager hoặc HarvestHUD |
+| EventSystem | Input System UI Input Module cho các nút |
+
+GameManager chạy trước các script có thứ tự mặc định. Running giảm TimeLeft theo Time.deltaTime. Paused đặt Time.timeScale về 0 và tắt ItemSpawner. Khi tiếp tục, chỉ bật sinh vật nếu vẫn còn thời gian. Ended chặn điều khiển, dọn các vật thuộc nhóm tái sử dụng dưới Harvest và hiện kết quả. Không đặt GameObject ngoài nhóm vật phẩm làm con của Harvest.
+
+HarvestHUD đọc dữ liệu ở LateUpdate sau khi luật chơi đã được xử lý. PlayerController chỉ cung cấp thêm giá trị DashRemaining để hiển thị, không đổi luật lướt. Chơi lại tải scene hiện tại bằng SceneManager. Vì vậy Gameplay phải được bật trong danh sách build.
+
 ## Hiện trạng ngày 18/12/2026
 
 - Editor 6000.6.2f1, revision 770e33f6875c. Cấu hình mặc định 1920 × 1080. URP 17.6.0, cả 6 mức Quality tham chiếu UniversalRP → Renderer2D. Các Sorting Layer được liệt kê ở mục bản đồ.
