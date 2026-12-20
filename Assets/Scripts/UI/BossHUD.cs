@@ -31,7 +31,9 @@ public class BossHUD : MonoBehaviour
         manaFill.fillAmount = (float)mana.Mana / mana.MaxMana;
         hpText.SetText("{0} / {1}", (float)boss.HP, boss.MaxHP);
         manaText.SetText("Mana   {0} / {1}", (float)mana.Mana, mana.MaxMana);
-        hint.text = mana.Ready ? "Nhấn R để bắn" : "Hứng táo để nạp";
+        if (mana.Remaining > 0) hint.SetText("R hồi {0:1}s", mana.Remaining);
+        else if (mana.Ready) hint.text = "Nhấn R để bắn";
+        else hint.SetText("R cần {0} mana", mana.Cost);
         hint.color = mana.Ready ? Color.yellow : Color.white;
     }
 }

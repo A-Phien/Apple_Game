@@ -16,6 +16,7 @@ public class HarvestHUD : MonoBehaviour
 
     [Header("HUD")]
     [SerializeField] Image[] hearts;
+    [SerializeField] GameObject shield;
     [SerializeField] TMP_Text score;
     [SerializeField] TMP_Text combo;
     [SerializeField] TMP_Text timer;
@@ -33,7 +34,11 @@ public class HarvestHUD : MonoBehaviour
     void LateUpdate()
     {
         for (int i = 0; i < hearts.Length; i++)
+        {
+            hearts[i].gameObject.SetActive(i < health.MaxHP);
             hearts[i].color = i < health.HP ? Color.white : Color.gray;
+        }
+        shield.SetActive(health.HasShield);
 
         level.SetText("Cấp {0}      {1} / {2} XP", xp.Level, xp.XP, xp.RequiredXP);
         xpFill.fillAmount = (float)xp.XP / xp.RequiredXP;

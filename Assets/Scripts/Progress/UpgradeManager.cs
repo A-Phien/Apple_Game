@@ -6,6 +6,11 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] UpgradeData[] cards;
     [SerializeField] PlayerController player;
 
+    [SerializeField] PlayerHealth health;
+    [SerializeField] bool bossShieldAvailable;
+
+    public int LightPower => 1 + Bonus(Stat.LightPower);
+
     // Hạng chỉ tồn tại trong ván hiện tại. Không ghi vào file thẻ.
     readonly Dictionary<UpgradeId, int> ranks = new Dictionary<UpgradeId, int>();
     public readonly List<UpgradeData> choices = new List<UpgradeData>();
@@ -23,6 +28,15 @@ public class UpgradeManager : MonoBehaviour
         return 100 + total;
     }
 
+    // Cộng số cố định như giây, HP hoặc mana.
+    public int Bonus(Stat stat)
+    {
+        int total = 0;
+        foreach (UpgradeData card in cards)
+            if (card.stat == stat) total += Rank(card) * card.amount;
+        return total;
+    }
+
     public void Draw()
     {
         choices.Clear();
@@ -33,6 +47,9 @@ public class UpgradeManager : MonoBehaviour
         foreach (UpgradeData card in cards)
         {
             if (Rank(card) >= card.maxRank) continue;
+            if (card.stat == Stat.LightPower && !bossShieldAvailable) continue;
+            if (card.stat == Stat.Heal && health.HP == health.MaxHP) continue;
+            if (card.stat == Stat.MaxHP && health.MaxHP >= 5) continue;
             if (card.rarity == Rarity.Common) common.Add(card);
             else if (card.rarity == Rarity.Rare) rare.Add(card);
             else epic.Add(card);
@@ -62,6 +79,9 @@ public class UpgradeManager : MonoBehaviour
         UpgradeData card = choices[index];
         ranks[card.id] = Rank(card) + 1;
         choices.Clear();
+        if (card.stat == Stat.Heal) health.Heal();
+        if (card.stat == Stat.MaxHP) health.IncreaseMaxHP();
+        if (card.stat == Stat.Shield) health.GiveShield();
         player.ApplyUpgrades(this);
     }
 }

@@ -18,13 +18,15 @@ public class ManaManager : MonoBehaviour
     int shotCount;
 
     public int Mana { get; private set; }
-    public int MaxMana => maxMana;
-    public bool Ready => Mana >= cost && Time.time >= nextShotTime;
+    public int MaxMana => Mathf.Min(150, maxMana + upgrades.Bonus(Stat.ManaCap));
+    public int Cost => Mathf.Max(60, cost + upgrades.Bonus(Stat.ShotCost));
+    public float Remaining => Mathf.Max(0, nextShotTime - Time.time);
+    public bool Ready => Mana >= Cost && Remaining == 0;
 
     public void AddMana(int amount)
     {
         if (game.Phase != RunPhase.BossFight || game.State != GameState.Running) return;
-        Mana = Mathf.Clamp(Mana + amount, 0, maxMana);
+        Mana = Mathf.Clamp(Mana + amount, 0, MaxMana);
     }
 
     void Update()
@@ -33,7 +35,7 @@ public class ManaManager : MonoBehaviour
 
         if (Ready && boss.HP > 0 && Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
         {
-            Mana -= cost;
+            Mana -= Cost;
             nextShotTime = Time.time + cooldown;
 
             // Mỗi lần bắn tạo một đạn với sát thương riêng.

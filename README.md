@@ -2,7 +2,7 @@
 
 Đồ án Unity 2D của A Phiên cho Windows PC, khung hình 16:9, mục tiêu 1920 × 1080. [GDD V2.0](Apple_Harvest_Magical_Orchard_GDD_V2.docx) là đặc tả chính thức. V2 được ưu tiên khi có khác biệt với V1.
 
-**Mốc 8/15 · Lên cấp và chọn thẻ.** Mở Gameplay, bấm Play và nhấp vào cửa sổ Game để điều khiển. Sống sót qua lượt thu hoạch để chiến đấu với Cổ Thụ Hắc Ám.
+**Mốc 9/15 · Kỹ năng Q, E và 20 thẻ.** Mở Gameplay, bấm Play và nhấp vào cửa sổ Game để điều khiển. Sống sót qua lượt thu hoạch để chiến đấu với Cổ Thụ Hắc Ám.
 
 ## Mở và kiểm tra trong Unity
 
@@ -11,6 +11,19 @@
 3. Chọn Game View 16:9 hoặc 1920 × 1080. Trong Scene View bật Gizmos để xem chín vòng tròn xanh dưới tán và hai đường đánh dấu mặt đất, vùng thu hồi.
 4. Chọn **Apple Harvest → Validate Spring Map**. Xem kết quả trong Window → General → Console. Thông báo thành công bắt đầu bằng `Spring map PASS`.
 5. Các prefab đã được đặt sẵn. Xem [hướng dẫn Inspector](ARCHITECTURE.md) trước khi sửa. Giữ nguyên Input System Package (New).
+
+## Chạy thử và trình bày mốc 9
+
+1. Trong Gameplay bấm Play. Khi táo tốt đến gần, nhấn **Q** để hút táo trong vòng xanh về giỏ. Nhấn **E** để giảm một nửa tốc độ vật phẩm. Hai kỹ năng dùng được cả lúc thu hoạch và đánh Boss, không tiêu mana.
+2. Thử Esc khi đang hút. Thời gian hiệu lực và hồi chiêu sẽ dừng. Thử lại bằng **Harvest → XP Manager → ⋮ → Test Level Up** và chọn thẻ để tiếp tục.
+3. Trong Play Mode chọn **Harvest → Item Spawner → ⋮ → Test Magnet** hoặc **Test Slow**, rồi di chuyển giỏ hứng vật phẩm. Mỗi món có hiệu lực 5 giây. Theo GDD chúng bắt đầu rơi ngẫu nhiên từ mùa hè.
+4. Xem [Q và E](Docs/M9/M9Skills.png), [thẻ nâng cấp](Docs/M9/M9Cards.png), [khiên và 5 tim](Docs/M9/M9Ready.png) hoặc [trận Boss](Docs/M9/M9Boss.png).
+
+### Giải thích trước lớp
+
+“Em lưu hai mốc thời gian riêng cho mỗi kỹ năng. Ví dụ khi nhấn Q ở giây thứ 10, lực hút hết ở giây thứ 13 và đến giây thứ 22 mới dùng lại được. Mỗi bước vật lý, em kiểm tra loại vật và khoảng cách đến giỏ. Táo tốt trong vùng hút đi về giỏ, còn vật khác tiếp tục rơi. Với E, em giảm quãng đường vật di chuyển mỗi bước để đồng hồ và Boss vẫn chạy bình thường.”
+
+Xem [PlayerSkills.cs](Assets/Scripts/Player/PlayerSkills.cs) và [SkillHUD.cs](Assets/Scripts/UI/SkillHUD.cs).
 
 ## Chạy thử và trình bày mốc 8
 

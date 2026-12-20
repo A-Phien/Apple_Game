@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum ItemType { Apple, CorruptedApple, Bomb, Heart }
+public enum ItemType { Apple, CorruptedApple, Bomb, Heart, Slow, Magnet }
 
 [CreateAssetMenu(menuName = "Apple Harvest/Item")]
 public class ItemData : ScriptableObject

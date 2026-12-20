@@ -1,5 +1,9 @@
 # Nguồn tài nguyên
 
+## Mốc 9 · 21/12/2026
+
+Assets/Art/UI/SkillIcons.png được tạo từ mô tả bằng chữ với công cụ tạo ảnh OpenAI. Unity tách 12 sprite cho thẻ. Nam châm, đồng hồ và khiên được dùng lại cho HUD hoặc vật phẩm. Vòng hút dùng Line Renderer. Ảnh trong Docs/M9 chụp từ Play Mode với dữ liệu thử.
+
 ## Mốc 8 · 21/12/2026
 
 Assets/Art/UI/UpgradeIcons.png là ảnh tạm tạo bằng công cụ tạo ảnh OpenAI từ mô tả bằng chữ. Unity tách thành tám sprite. Giao diện dùng lại Orchard, Round và Solid. Các ảnh Docs/M8 chụp từ Unity Play Mode với dữ liệu thử.

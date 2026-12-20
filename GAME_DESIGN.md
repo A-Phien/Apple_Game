@@ -1,5 +1,24 @@
 # Luật chơi · GDD V2.0
 
+## Mốc 9 · Kỹ năng và 12 thẻ bổ sung
+
+Q hút táo tốt trong bán kính 2,5 đơn vị về giỏ trong 3 giây, hồi 12 giây. E giảm một nửa tốc độ vật phẩm trong 3 giây, hồi 15 giây. Vật phẩm Magnet và Slow kích hoạt hiệu ứng tương ứng 5 giây, không tốn lượt kỹ năng. Khi trùng hiệu ứng, giữ mốc kết thúc xa hơn. Trọng số thu hoạch/Boss của Slow là 3/2, Magnet là 2/2 từ mùa hè.
+
+| Thẻ | Mỗi hạng | Tối đa |
+|---|---|---|
+| Dash xa | +15% khoảng lướt | 2 |
+| Tầm hút | +20% bán kính | 3 |
+| Hút bền | +1 giây Q | 2 |
+| Giọt thời gian | +1 giây E | 2 |
+| Kho ma lực | +25 mana tối đa, giới hạn 150 | 2 |
+| Tiết kiệm phép | Giảm 10 mana mỗi phát R, tối thiểu 60 | 3 |
+| Hồi phục | Hồi ngay 1 HP, chỉ hiện khi thiếu máu | 3 |
+| Thể lực | +1 HP tối đa và hồi 1 HP, tối đa 5 | 2 |
+| Lốc phép | Giảm 15% thời gian hồi Q | 2 |
+| Thời gian dừng | Giảm 15% thời gian hồi E | 2 |
+| Khiên phép | Chặn một lần mất HP, hồi khi qua mùa từ mốc 11 | 1 |
+| Ánh sáng rực | +1 điểm phá khiên mỗi táo ánh sáng, mở khi có khiên Boss | 1 |
+
 ## Mốc 8 · Kinh nghiệm và nâng cấp trong ván
 
 Bắt đầu cấp 1, XP bằng 0. Táo đỏ, xanh, vàng lần lượt cho 10, 20, 50 XP trong cả hai pha, độc lập với combo. Ngưỡng đầu là 100, mỗi cấp sau tăng thêm 50. Giữ XP dư và nhận một lượt chọn mỗi cấp.

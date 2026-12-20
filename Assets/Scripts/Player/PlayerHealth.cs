@@ -8,7 +8,21 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] int currentHP;
 
     public int HP => currentHP;
+    public int MaxHP => maxHP;
+    public bool HasShield { get; private set; }
     float nextDamageTime;
+
+    public void IncreaseMaxHP()
+    {
+        if (maxHP >= 5) return;
+        maxHP++;
+        Heal();
+    }
+
+    public void GiveShield()
+    {
+        HasShield = true;
+    }
 
     void Awake()
     {
@@ -20,8 +34,14 @@ public class PlayerHealth : MonoBehaviour
         // Không trừ máu liên tục khi nhiều vật chạm cùng lúc.
         if (currentHP == 0 || Time.time < nextDamageTime) return;
 
-        currentHP--;
         nextDamageTime = Time.time + invincibleTime;
+        if (HasShield)
+        {
+            HasShield = false;
+            return;
+        }
+
+        currentHP--;
         character.color = Color.red;
         Invoke(nameof(ResetColor), invincibleTime);
     }
@@ -44,4 +64,3 @@ public class PlayerHealth : MonoBehaviour
     }
 #endif
 }
-

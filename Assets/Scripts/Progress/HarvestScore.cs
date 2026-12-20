@@ -10,6 +10,9 @@ public class HarvestScore : MonoBehaviour
     [SerializeField] int score;
     [SerializeField] int combo;
 
+    [SerializeField] PlayerSkills skills;
+    public PlayerSkills Skills => skills;
+
     public int Score => score;
     public int Combo => combo;
     public bool IsAlive => health.HP > 0;
@@ -51,6 +54,12 @@ public class HarvestScore : MonoBehaviour
                 break;
             case ItemType.Bomb:
                 HitByHazard();
+                break;
+            case ItemType.Magnet:
+                Skills.StartGravity(5);
+                break;
+            case ItemType.Slow:
+                Skills.StartSlow(5);
                 break;
             case ItemType.Heart:
                 health.Heal();

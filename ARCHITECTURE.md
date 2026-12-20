@@ -1,5 +1,21 @@
 # Kiến trúc Unity 2D
 
+## Mốc 9 · Kỹ năng và vật phẩm
+
+Đã nối các tham chiếu trong scene Gameplay, dùng lại prefab Player và FallingItem. Không phải tạo prefab mới.
+
+| Vị trí trong Inspector | Thiết lập |
+|---|---|
+| Harvest → Player Skills | GameManager, Upgrade Manager và Player/Basket. Radius 2,5, Pull Speed 8 đơn vị/giây (giá trị thử), thời gian hồi 12 và 15 giây |
+| Harvest → Harvest Score | Skills dùng chung cho tất cả vật phẩm trong pool. FallingItem.FixedUpdate lấy vị trí tiếp theo từ PlayerSkills.NextPosition |
+| Harvest → Item Spawner | Items có 8 phần tử. Power Ups Unlocked tắt trong mùa xuân. Có thể bật tạm trong Play Mode để thử tần suất mùa hè |
+| Harvest → Upgrade Manager | 20 thẻ, Player Health trỏ tới Player. Boss Shield Available tắt đến mốc 10. LightPower trả về số điểm phá khiên mỗi táo ánh sáng |
+| Canvas → Skill HUD | Hai dòng thời gian trong HarvestHUD/Gravity và Slow. GravityRing là Line Renderer hình tròn đơn vị, bán kính thay đổi theo kỹ năng |
+| Canvas → Harvest HUD | Vitals có 5 tim. Chỉ hiện số tim tương ứng MaxHP. Shield hiển thị khi còn khiên cá nhân |
+| Combat → Mana Manager | Max Mana và Cost trong Inspector là giá trị gốc. HUD đọc mức sau nâng cấp khi đánh Boss |
+
+Trong UpgradeData, Percent là phần trăm cộng dồn và Amount là số cộng cố định. Thẻ tức thời do UpgradeManager.Apply gọi PlayerHealth xử lý. Khi triển khai chuyển mùa, gọi GiveShield nếu người chơi có thẻ Khiên phép.
+
 ## Mốc 8 · XP và thẻ nâng cấp
 
 Scene Gameplay đã được cấu hình sẵn. Giữ nguyên Player.prefab và FallingItem.prefab.

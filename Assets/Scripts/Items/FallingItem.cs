@@ -29,7 +29,7 @@ public class FallingItem : MonoBehaviour
             return;
         }
 
-        body.MovePosition(body.position + Vector2.down * speed * Time.fixedDeltaTime);
+        body.MovePosition(harvest.Skills.NextPosition(data.type, body.position, speed));
     }
 
     void OnTriggerEnter2D(Collider2D other)

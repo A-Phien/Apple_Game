@@ -1,5 +1,19 @@
 # Báo cáo kiểm thử
 
+## Mốc 9 · 21/12/2026
+
+Unity 6000.6.2f1, Play Mode trên bản sao dự án. Spring map PASS, 35/35 điều kiện đạt. Đối chiếu SHA-256 của 46 tệp Assets với bản đã thử. Mã và nhật ký thử cục bộ trong Logs/M9Tests.
+
+| Nhóm | Quan sát |
+|---|---|
+| Q và E | Q hút táo đỏ qua va chạm giỏ, bỏ qua tim, táo hỏng và táo ngoài vùng. E giảm quãng rơi từ 0,5 xuống 0,25 đơn vị trong 0,2 giây. Đồng hồ chạy bình thường |
+| Thời gian | Đang hồi không dùng lại được. Pause và bảng chọn thẻ dừng hiệu lực lẫn hồi chiêu. Nâng cấp giữa lúc hồi giữ nguyên thời gian đã tính. Chơi lại xóa hiệu ứng |
+| Magnet và Slow | Thả trực tiếp vào giỏ, cả hai có hiệu lực 5 giây. Không nhân đôi hiệu ứng. Thử 3.000 lần bốc khi khóa và 3.000 lần khi mở vật phẩm |
+| Thẻ | 20 ID riêng. Khi đầy máu và chưa mở khiên Boss, có 18 thẻ hợp lệ. Thử nâng tối đa được 5 HP, 150 mana, tầm Dash 3,9, bán kính Q 4, hồi Q/E 8,4 và 10,5 giây. Khiên cá nhân chặn một lần |
+| Boss | Q/E giữ nguyên mana. R trừ 70 ở hạng tiết kiệm tối đa, sát thương gốc 100. Bật thử điều kiện Ánh sáng rực cho kết quả 2 điểm thay vì 1 |
+
+Thử tự động dùng bàn phím mô phỏng, thả vật phẩm có chủ đích, cấp trực tiếp một số thẻ và tăng tốc qua thời gian chờ. Chưa có khiên Boss hay chuyển mùa để thử tích hợp. Chưa đánh giá cân bằng qua ván chơi tay hoặc chạy bản Windows.
+
 ## Mốc 8 · 21/12/2026
 
 Unity 6000.6.2f1, Play Mode trên bản sao dự án. Spring map PASS và 28/28 kiểm tra đạt. Đối chiếu SHA-256 của 33 tệp trong Assets với bản đã thử. Nhật ký và mã thử cục bộ ở Logs/M8Tests.

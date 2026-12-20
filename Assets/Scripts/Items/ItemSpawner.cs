@@ -7,6 +7,7 @@ public class ItemSpawner : MonoBehaviour
     [SerializeField] HarvestScore harvest;
     [SerializeField] ItemData[] items;
     [SerializeField] Transform[] spawnPoints;
+    [SerializeField] bool powerUpsUnlocked; // Bật từ mùa hè.
     [SerializeField, Min(0.1f)] float interval = 1.4f;
     [SerializeField, Min(0.1f)] float fallSpeed = 2.5f;
     [SerializeField, Min(1)] int poolSize = 24;
@@ -105,16 +106,39 @@ public class ItemSpawner : MonoBehaviour
         return chosen;
     }
 
+    int Weight(ItemData item)
+    {
+        if (!powerUpsUnlocked && (item.type == ItemType.Slow || item.type == ItemType.Magnet))
+            return 0;
+
+        return bossFight ? item.bossWeight : item.weight;
+    }
+
+#if UNITY_EDITOR
+    [ContextMenu("Test Magnet")]
+    void TestMagnet() => TestDrop(ItemType.Magnet);
+
+    [ContextMenu("Test Slow")]
+    void TestSlow() => TestDrop(ItemType.Slow);
+
+    void TestDrop(ItemType type)
+    {
+        if (!Application.isPlaying || !enabled || Time.timeScale == 0) return;
+        foreach (ItemData item in items)
+            if (item.type == type) DropAt(item, spawnPoints[spawnPoints.Length / 2]);
+    }
+#endif
+
     ItemData PickItem()
     {
         int total = 0;
-        foreach (ItemData item in items) total += bossFight ? item.bossWeight : item.weight;
+        foreach (ItemData item in items) total += Weight(item);
 
         // Mỗi vật phẩm chiếm một đoạn số dài bằng trọng số của nó.
         int roll = Random.Range(0, total);
         foreach (ItemData item in items)
         {
-            int weight = bossFight ? item.bossWeight : item.weight;
+            int weight = Weight(item);
             if (roll < weight) return item;
             roll -= weight;
         }

@@ -18,6 +18,8 @@ public class PlayerController : MonoBehaviour
     int direction;
     int facing = 1;
     float dashTimeLeft;
+    float dashSpeed;
+    public float Distance { get; private set; }
     float nextDashTime;
 
     public float DashRemaining => Mathf.Max(0, nextDashTime - Time.time);
@@ -28,6 +30,7 @@ public class PlayerController : MonoBehaviour
 
     public void ApplyUpgrades(UpgradeManager upgrades)
     {
+        Distance = Mathf.Min(5f, dashDistance * upgrades.Percent(Stat.DashDistance) / 100f);
         Speed = Mathf.Min(12f, moveSpeed * upgrades.Percent(Stat.MoveSpeed) / 100f);
         Cooldown = Mathf.Max(1f, dashCooldown * upgrades.Percent(Stat.DashCooldown) / 100f);
 
@@ -40,6 +43,7 @@ public class PlayerController : MonoBehaviour
 
     void Awake()
     {
+        Distance = dashDistance;
         Speed = moveSpeed;
         Cooldown = dashCooldown;
         body = GetComponent<Rigidbody2D>();
@@ -68,6 +72,7 @@ public class PlayerController : MonoBehaviour
 
         if (keys.spaceKey.wasPressedThisFrame && Time.time >= nextDashTime)
         {
+            dashSpeed = Distance / dashDuration;
             dashTimeLeft = dashDuration;
             nextDashTime = Time.time + Cooldown;
         }
@@ -82,7 +87,7 @@ public class PlayerController : MonoBehaviour
         {
             // Bước cuối chỉ dùng thời gian còn lại để không lướt quá xa.
             float dt = Mathf.Min(Time.fixedDeltaTime, dashTimeLeft);
-            step = facing * (dashDistance / dashDuration) * dt;
+            step = facing * dashSpeed * dt;
             dashTimeLeft -= dt;
             if (dashTimeLeft < 0.00001f) dashTimeLeft = 0;
         }
