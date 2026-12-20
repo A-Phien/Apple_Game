@@ -80,6 +80,22 @@ public class ItemSpawner : MonoBehaviour
         }
     }
 
+    public void DropLightApple(ItemData apple)
+    {
+        int count = 0;
+        foreach (FallingItem drop in pool)
+            if (drop.IsLight) count++;
+
+        if (count < 2)
+            DropAt(apple, spawnPoints[Random.Range(0, spawnPoints.Length)]);
+    }
+
+    public void ClearLightApples()
+    {
+        foreach (FallingItem drop in pool)
+            if (drop.IsLight) drop.gameObject.SetActive(false);
+    }
+
     bool IsOccupied(Transform point)
     {
         foreach (FallingItem drop in pool)

@@ -2,7 +2,7 @@
 
 Đồ án Unity 2D của A Phiên cho Windows PC, khung hình 16:9, mục tiêu 1920 × 1080. [GDD V2.0](Apple_Harvest_Magical_Orchard_GDD_V2.docx) là đặc tả chính thức. V2 được ưu tiên khi có khác biệt với V1.
 
-**Mốc 9/15 · Kỹ năng Q, E và 20 thẻ.** Mở Gameplay, bấm Play và nhấp vào cửa sổ Game để điều khiển. Sống sót qua lượt thu hoạch để chiến đấu với Cổ Thụ Hắc Ám.
+**Mốc 10/15 · Bão ma thuật và khiên Boss.** Mở Gameplay, bấm Play và nhấp vào cửa sổ Game để điều khiển. Sống sót qua lượt thu hoạch để chiến đấu với Cổ Thụ Hắc Ám.
 
 ## Mở và kiểm tra trong Unity
 
@@ -11,6 +11,21 @@
 3. Chọn Game View 16:9 hoặc 1920 × 1080. Trong Scene View bật Gizmos để xem chín vòng tròn xanh dưới tán và hai đường đánh dấu mặt đất, vùng thu hồi.
 4. Chọn **Apple Harvest → Validate Spring Map**. Xem kết quả trong Window → General → Console. Thông báo thành công bắt đầu bằng `Spring map PASS`.
 5. Các prefab đã được đặt sẵn. Xem [hướng dẫn Inspector](ARCHITECTURE.md) trước khi sửa. Giữ nguyên Input System Package (New).
+
+## Chạy thử và trình bày mốc 10
+
+1. Mở Gameplay và bấm Play. Để thử nhanh, trước khi Play tạm đổi GameManager → Harvest Duration từ 60 về 1. Sau khi thử nhớ đặt lại 60.
+2. Khi trận Boss bắt đầu, tìm t:BossHealth trong Hierarchy. Chọn cây Boss, mở menu ⋮ của Boss Health và chọn **Test Boss 70%**. Chờ đòn hiện tại và khoảng nghỉ kết thúc, xem [hướng gió](Docs/M10/M10Storm.png).
+3. Chọn **Test Boss 40%**. Khi thấy [khiên tím](Docs/M10/M10Shield.png), nhấn R lúc đầy mana để thử khóa. Hứng 3 táo ánh sáng, hoặc 2 nếu có Ánh sáng rực. [Sau khi phá khiên](Docs/M10/M10Broken.png), bắn R như bình thường.
+4. Hai lệnh thử chỉ giảm máu trong Play Mode. Muốn thử lại từ đầu, chọn Chơi lại.
+
+### Ba hàm nên đọc trước khi bảo vệ
+
+| Câu hỏi | Hàm | Cách giải thích |
+|---|---|---|
+| Khi nào Boss đổi trạng thái? | [PhaseByHP](Assets/Scripts/Boss/BossHealth.cs) | Em so sánh máu hiện tại với 40% trước rồi mới xét 70%. Nếu xét 70% trước thì 30% cũng thỏa và có thể bị xếp nhầm nhóm. |
+| Vì sao hai đòn không chồng nhau? | [AttackLoop](Assets/Scripts/Boss/BossController.cs) | Vòng lặp dùng yield return để đợi đòn trước kết thúc. Biến usedShield ghi nhớ Boss đã dùng khiên trong trận này. |
+| Tại sao đạn đang bay cũng bị chặn? | [TakeDamage](Assets/Scripts/Boss/BossHealth.cs) | Em kiểm tra khiên thêm một lần khi đạn chạm cây. Nếu khiên đang bật, hàm kết thúc trước khi trừ máu. |
 
 ## Chạy thử và trình bày mốc 9
 

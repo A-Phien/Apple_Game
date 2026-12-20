@@ -1,5 +1,16 @@
 # Kiến trúc Unity 2D
 
+## Mốc 10 · Điều khiển Boss
+
+| Vị trí | Inspector và nhiệm vụ |
+|---|---|
+| Assets/Prefabs/Bosses/DarkTree.prefab → Boss Health | Data là Spring, Shield Visual trỏ tới ShieldVisual đang ẩn. BossHealth giữ HP, điểm phá khiên và mã đạn đã xử lý |
+| Assets/ScriptableObjects/Bosses | BossData lưu tên, HP, thứ tự đòn ở ba trạng thái và thông số biến thể. Mỗi danh sách phải có ít nhất một đòn. Chỉ Spring được đưa vào trận ở mốc này |
+| GameManager → Boss Controller | Light Apple, Storm Warning 0,8, Storm Duration 4, Shield Warning 1, Light Interval 1,2. AttackLoop gọi từng đòn theo thứ tự |
+| Harvest | Harvest Score trỏ tới Boss Health và Boss Controller. Upgrade Manager bật Boss Shield Available. Item Spawner dùng lại nhóm vật phẩm, LightApple không thuộc danh sách rơi thường |
+| Combat → Mana Manager | Ready kiểm tra khiên trước khi cho phép bắn. BossHealth kiểm tra lại khi đạn chạm |
+| Canvas → Boss HUD | BossBar/Name hiện trạng thái. MagicNotice hiện cảnh báo, hướng gió hoặc số điểm phá khiên. ManaBar/R giải thích khi R bị khóa |
+
 ## Mốc 9 · Kỹ năng và vật phẩm
 
 Đã nối các tham chiếu trong scene Gameplay, dùng lại prefab Player và FallingItem. Không phải tạo prefab mới.

@@ -1,5 +1,19 @@
 # Luật chơi · GDD V2.0
 
+## Mốc 10 · Boss mùa xuân
+
+| Máu | Trạng thái | Đòn và thời gian nghỉ |
+|---|---|---|
+| Trên 70% | Bình tĩnh | Mưa táo, rễ cây. Nghỉ 4 giây |
+| Trên 40% đến 70% | Tức giận | Bão, mưa táo, rễ cây. Nghỉ 3 giây |
+| Từ 40% trở xuống | Cuồng nộ | Khiên một lần, sau đó rễ cây, bão, mưa táo. Nghỉ 2,5 giây |
+
+Boss kết thúc đòn hiện tại và khoảng nghỉ trước khi chuyển trạng thái. Bão báo hướng trước 0,8 giây rồi đẩy vật phẩm ngang 1,2 đơn vị/giây trong 4 giây. E giảm cả độ lệch ngang. Khiên báo trước 1 giây, khóa R và chặn sát thương cho đến khi nhận đủ 3 điểm ánh sáng.
+
+Táo ánh sáng đầu tiên xuất hiện khi bật khiên. Mỗi 1,2 giây thử thả thêm nếu đang rơi dưới 2 quả. Vật phẩm thường vẫn xuất hiện. Hứng một quả được 15 điểm, 15 XP, 0 mana và 1 điểm phá khiên, hoặc 2 điểm phá khiên nếu có Ánh sáng rực. Bỏ lỡ không mất máu hay combo. Phá khiên dọn táo ánh sáng còn dư.
+
+Dữ liệu thử cho mùa thu tăng 2 vật phẩm mỗi đợt mưa và đặt sức gió 1,5 đơn vị/giây. Các giá trị biến thể cần cân bằng khi làm mốc 11.
+
 ## Mốc 9 · Kỹ năng và 12 thẻ bổ sung
 
 Q hút táo tốt trong bán kính 2,5 đơn vị về giỏ trong 3 giây, hồi 12 giây. E giảm một nửa tốc độ vật phẩm trong 3 giây, hồi 15 giây. Vật phẩm Magnet và Slow kích hoạt hiệu ứng tương ứng 5 giây, không tốn lượt kỹ năng. Khi trùng hiệu ứng, giữ mốc kết thúc xa hơn. Trọng số thu hoạch/Boss của Slow là 3/2, Magnet là 2/2 từ mùa hè.

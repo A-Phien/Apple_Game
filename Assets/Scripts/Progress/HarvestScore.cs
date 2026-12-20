@@ -11,6 +11,9 @@ public class HarvestScore : MonoBehaviour
     [SerializeField] int combo;
 
     [SerializeField] PlayerSkills skills;
+    [SerializeField] BossHealth boss;
+    [SerializeField] BossController attacks;
+    public float Wind => attacks.Wind;
     public PlayerSkills Skills => skills;
 
     public int Score => score;
@@ -47,6 +50,13 @@ public class HarvestScore : MonoBehaviour
                 // Chỉ làm tròn sau khi đã nhân cả combo và thưởng điểm.
                 score += Mathf.FloorToInt(item.points * ComboMultiplier() * upgrades.Percent(Stat.Score) / 100f);
                 xp.AddXP(item.xp * upgrades.Percent(Stat.XP) / 100);
+                break;
+            case ItemType.LightApple:
+                // Táo ánh sáng có điểm và XP riêng, không nạp mana.
+                if (!fighting || !boss.Shielded) return;
+                score += item.points;
+                xp.AddXP(item.xp);
+                boss.AddLight(upgrades.LightPower);
                 break;
             case ItemType.CorruptedApple:
                 combo = 0;

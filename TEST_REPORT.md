@@ -1,5 +1,16 @@
 # Báo cáo kiểm thử
 
+## Mốc 10 · 21/12/2026
+
+Unity 6000.6.2f1, Play Mode trên bản sao dự án. Spring map PASS, 35/35 điều kiện đạt. Đối chiếu SHA-256 của 23 tệp Assets. Nhật ký và mã thử cục bộ ở Logs/M10Tests.
+
+- Thử 701, 700, 401 và 400 HP. Qua ngưỡng trong bão vẫn giữ hướng gió và đủ 4 giây, sau đó nghỉ 2,5 giây trước cảnh báo khiên.
+- Đo hướng lệch vật phẩm, cảnh báo bão 0,8 giây, tạm dừng, cảnh báo khiên 1 giây. Đạn đã bắn trúng khiên không trừ HP. R khi có khiên không tiêu mana.
+- Kiểm tra 1,2 giây giữa hai táo sáng, tối đa 2 quả, bỏ lỡ qua vùng thu hồi không mất HP, thả bù cùng vật phẩm thường, lên cấp trong lúc có khiên.
+- Phá khiên sau 3 lần hứng, hoặc 2 lần với Ánh sáng rực. Dọn táo thừa, dùng lại R, kiểm tra rễ và bão sau khiên, chiến thắng, chơi lại và thua trước Boss.
+
+Bài thử điều chỉnh HP và mana, tắt sinh vật phẩm thường ở một số bước, đưa táo đến giỏ và mô phỏng bàn phím. Chưa chơi tay trọn ván, thử bản Windows hoặc triển khai các mùa tiếp theo.
+
 ## Mốc 9 · 21/12/2026
 
 Unity 6000.6.2f1, Play Mode trên bản sao dự án. Spring map PASS, 35/35 điều kiện đạt. Đối chiếu SHA-256 của 46 tệp Assets với bản đã thử. Mã và nhật ký thử cục bộ trong Logs/M9Tests.

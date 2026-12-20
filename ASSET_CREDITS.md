@@ -1,5 +1,9 @@
 # Nguồn tài nguyên
 
+## Mốc 10 · 21/12/2026
+
+Khiên tím và táo ánh sáng dùng lại sprite Shield và Radiance trong SkillIcons.png của mốc 9. Quầng sáng dùng lại Purification.png, HUD dùng Round và Orchard. Ảnh Docs/M10 chụp từ Play Mode với dữ liệu thử.
+
 ## Mốc 9 · 21/12/2026
 
 Assets/Art/UI/SkillIcons.png được tạo từ mô tả bằng chữ với công cụ tạo ảnh OpenAI. Unity tách 12 sprite cho thẻ. Nam châm, đồng hồ và khiên được dùng lại cho HUD hoặc vật phẩm. Vòng hút dùng Line Renderer. Ảnh trong Docs/M9 chụp từ Play Mode với dữ liệu thử.

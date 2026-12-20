@@ -10,6 +10,8 @@ public class FallingItem : MonoBehaviour
     float speed;
     bool resolved;
 
+    public bool IsLight => gameObject.activeSelf && data != null && data.type == ItemType.LightApple;
+
     public void Drop(ItemData item, Vector2 start, float fallSpeed, HarvestScore target)
     {
         data = item;
@@ -29,7 +31,15 @@ public class FallingItem : MonoBehaviour
             return;
         }
 
-        body.MovePosition(harvest.Skills.NextPosition(data.type, body.position, speed));
+        Vector2 next = harvest.Skills.NextPosition(data.type, body.position, speed);
+        if (harvest.Wind != 0)
+        {
+            float drift = harvest.Wind * Time.fixedDeltaTime;
+            if (harvest.Skills.SlowLeft > 0) drift *= .5f;
+            // Giữ vật phẩm trong vùng người chơi có thể hứng.
+            next.x = Mathf.Clamp(next.x + drift, -8.5f, 8.5f);
+        }
+        body.MovePosition(next);
     }
 
     void OnTriggerEnter2D(Collider2D other)

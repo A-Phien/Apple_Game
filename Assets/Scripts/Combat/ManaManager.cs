@@ -21,7 +21,7 @@ public class ManaManager : MonoBehaviour
     public int MaxMana => Mathf.Min(150, maxMana + upgrades.Bonus(Stat.ManaCap));
     public int Cost => Mathf.Max(60, cost + upgrades.Bonus(Stat.ShotCost));
     public float Remaining => Mathf.Max(0, nextShotTime - Time.time);
-    public bool Ready => Mana >= Cost && Remaining == 0;
+    public bool Ready => !boss.Shielded && Mana >= Cost && Remaining == 0;
 
     public void AddMana(int amount)
     {

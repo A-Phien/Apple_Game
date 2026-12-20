@@ -1,6 +1,6 @@
 # Tiến độ Apple Harvest
 
-**21/12/2026 · Mốc 9/15** — Đã thêm Q, E, 2 vật phẩm và đủ 20 thẻ. Xem [báo cáo kiểm thử](TEST_REPORT.md). Chờ xác nhận trước khi triển khai mốc 10.
+**21/12/2026 · Mốc 10/15** — Đã thêm bão, khiên Boss và táo ánh sáng. Xem [báo cáo kiểm thử](TEST_REPORT.md). Chờ xác nhận trước khi triển khai mốc 11.
 
 | Mốc | Đầu ra cần nghiệm thu | Trạng thái |
 |---|---|---|
@@ -13,12 +13,16 @@
 | 7 | Apple Rain và Root Strike có cảnh báo, né được | Hoàn thành |
 | 8 | XP và chọn thẻ, chơi trọn MVP mùa xuân | Hoàn thành |
 | 9 | Q, E, 20 nâng cấp, vật phẩm hỗ trợ | Hoàn thành |
-| 10 | Bão, khiên, táo ánh sáng, ba trạng thái Boss | Chưa làm |
+| 10 | Bão, khiên, táo ánh sáng, ba trạng thái Boss | Hoàn thành |
 | 11 | Bốn mùa, thời tiết, biến thể Boss, kết thúc chiến dịch | Chưa làm |
 | 12 | Menu, cửa hàng, trang bị, lưu thưởng và kỷ lục | Chưa làm |
 | 13 | Hình ảnh, hoạt ảnh, âm thanh và hiệu ứng | Chưa làm |
 | 14 | Kiểm thử hồi quy, cân bằng và đo hiệu năng | Chưa làm |
 | 15 | Bản Windows, mã nguồn, báo cáo, video và slide | Chưa làm |
+
+## Bàn giao mốc 10
+
+Boss mùa xuân có ba trạng thái và bốn kỹ năng. Đã mở thẻ Ánh sáng rực. Có dữ liệu cho bốn Boss, chưa triển khai chuyển mùa. Xem [cách thử và câu hỏi ôn tập](README.md).
 
 ## Bàn giao mốc 9
 
