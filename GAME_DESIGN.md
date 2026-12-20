@@ -1,5 +1,9 @@
 # Luật chơi · GDD V2.0
 
+Mốc 7 bắt đầu bằng Apple Rain sau 4 giây chiến đấu. Tán sáng tím trước 0,65 giây, sau đó thêm 5–7 bom và táo hỏng trong 3 giây. Vật phẩm thường tiếp tục rơi. Root Strike lấy vị trí người chơi lúc báo đỏ, vùng rộng 2 đơn vị. Sau 1 giây, rễ gây sát thương trong 0,45 giây. Chạm thân trừ 1 HP và xóa Combo, áp dụng miễn sát thương chung với bom. Dash không tự miễn sát thương.
+
+Hai đòn luân phiên. Boss còn trên 70% máu thì nghỉ 4 giây giữa hai đòn, trên 40% đến 70% nghỉ 3 giây, còn 40% trở xuống nghỉ 2,5 giây. Đổi nhịp sau đòn hiện tại. Bão và khiên thuộc mốc 10.
+
 Mốc 6 thay bảng hoàn tất thu hoạch của mốc 5 bằng Cổ Thụ Hắc Ám. Sau cảnh báo 2 giây, mỗi giây sinh một vật phẩm từ tán Boss. Trọng số đỏ, xanh, vàng, hỏng, bom, tim lần lượt là 45, 23, 8, 10, 8, 2. Bỏ lỡ táo tốt chỉ mất Combo khi đánh Boss. Bom vẫn gây sát thương. R tiêu 100 mana cho một đạn tự tìm mục tiêu, chỉ gây 100 sát thương khi chạm Boss. Hạ Boss thưởng 500 điểm và hồi 1 HP trong giới hạn. Bản một mùa dừng ở chiến thắng mùa xuân. Các đòn chủ động của Boss thuộc mốc 7.
 
 Mốc 5 bắt đầu ngay ở mùa xuân với 60 giây. Đồng hồ chuyển sang màu cam ở 10 giây cuối. Esc tạm dừng hoặc tiếp tục. Nếu hết HP cùng lúc hết giờ, người chơi thua. Khi hết giờ, không tạo thêm vật phẩm, vẫn có thể hứng hoặc bỏ lỡ vật đang rơi tối đa 3 giây. Dọn phần còn lại không phạt. Bảng “Thu hoạch hoàn tất!” tạm kết thúc lượt tại đây, chưa tính chiến thắng mùa hoặc thưởng tiền. Mốc 6 sẽ nối sang giới thiệu Boss.

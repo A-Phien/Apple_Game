@@ -16,6 +16,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Boss")]
     [SerializeField] BossHealth boss;
+    [SerializeField] BossController attacks;
     [SerializeField] ManaManager mana;
     [SerializeField] GameObject orchard;
     [SerializeField] SpriteRenderer sky;
@@ -62,6 +63,7 @@ public class GameManager : MonoBehaviour
             {
                 Phase = RunPhase.BossFight;
                 spawner.StartBoss(boss.spawnPoints);
+                attacks.StartAttacks();
             }
             return;
         }
@@ -122,6 +124,7 @@ public class GameManager : MonoBehaviour
     void EndRun(bool survived)
     {
         State = GameState.Ended;
+        attacks.StopAttacks();
         Phase = survived ? RunPhase.Victory : RunPhase.GameOver;
         ClearItems();
         mana.Clear();

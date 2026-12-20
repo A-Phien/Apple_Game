@@ -1,5 +1,9 @@
 # Nguồn tài nguyên
 
+## Mốc 7 · 21/12/2026
+
+Sprite `Assets/Art/Bosses/RootStrike.png` được tạo riêng bằng công cụ tạo ảnh OpenAI từ mô tả bằng chữ. Cảnh báo trên tán dùng lại Purification, vùng đỏ dùng Solid, bảng thông báo dùng font Orchard và khung Round. Không thêm âm thanh.
+
 ## Mốc 6 · 19/12/2026
 
 - `Assets/Art/Bosses/DarkTree.png` là sprite nền trong suốt tạo cho dự án bằng công cụ tạo ảnh OpenAI từ mô tả bằng chữ.

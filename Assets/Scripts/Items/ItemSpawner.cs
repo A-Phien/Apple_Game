@@ -54,16 +54,39 @@ public class ItemSpawner : MonoBehaviour
     void Spawn()
     {
         ItemData item = PickItem();
-        if (item == null) return;
+        if (item != null) DropAt(item, PickPoint(item));
+    }
+
+    public void DropAt(ItemData item, Transform point)
+    {
+        // Tránh thả bom chồng lên táo vừa xuất hiện ở cùng vị trí.
+        if (bossFight && IsOccupied(point))
+        {
+            foreach (Transform other in spawnPoints)
+            {
+                if (IsOccupied(other)) continue;
+                point = other;
+                break;
+            }
+        }
 
         foreach (FallingItem drop in pool)
         {
             if (drop.gameObject.activeSelf) continue;
 
-            Transform point = PickPoint(item);
             drop.Drop(item, point.position, fallSpeed, harvest);
             return;
         }
+    }
+
+    bool IsOccupied(Transform point)
+    {
+        foreach (FallingItem drop in pool)
+        {
+            if (drop.gameObject.activeSelf && Vector2.Distance(drop.transform.position, point.position) < 0.8f)
+                return true;
+        }
+        return false;
     }
 
     Transform PickPoint(ItemData item)

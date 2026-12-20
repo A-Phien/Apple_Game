@@ -2,7 +2,7 @@
 
 Đồ án Unity 2D của A Phiên cho Windows PC, khung hình 16:9, mục tiêu 1920 × 1080. [GDD V2.0](Apple_Harvest_Magical_Orchard_GDD_V2.docx) là đặc tả chính thức. V2 được ưu tiên khi có khác biệt với V1.
 
-**Mốc 6/15 · Cổ Thụ Hắc Ám.** Mở Gameplay, bấm Play và nhấp vào cửa sổ Game để điều khiển. Sống sót qua lượt thu hoạch để chiến đấu với Boss mùa xuân.
+**Mốc 7/15 · Né đòn Boss.** Mở Gameplay, bấm Play và nhấp vào cửa sổ Game để điều khiển. Sống sót qua lượt thu hoạch để chiến đấu với Cổ Thụ Hắc Ám.
 
 ## Mở và kiểm tra trong Unity
 
@@ -11,6 +11,19 @@
 3. Chọn Game View 16:9 hoặc 1920 × 1080. Trong Scene View bật Gizmos để xem chín vòng tròn xanh dưới tán và hai đường đánh dấu mặt đất, vùng thu hồi.
 4. Chọn **Apple Harvest → Validate Spring Map**. Xem kết quả trong Window → General → Console. Thông báo thành công bắt đầu bằng `Spring map PASS`.
 5. Các prefab đã được đặt sẵn. Xem [hướng dẫn Inspector](ARCHITECTURE.md) trước khi sửa. Giữ nguyên Input System Package (New).
+
+## Chạy thử và trình bày mốc 7
+
+1. Để xem Boss nhanh, tạm đặt GameManager → Harvest Duration = 1 trước khi Play. Đặt lại 60 sau khi thử.
+2. Khi tán cây sáng tím, tránh bom và táo hỏng. Táo tốt vẫn rơi để bạn nạp mana. Thử Esc giữa đợt mưa để kiểm tra tạm dừng.
+3. Khi thấy khung đỏ dưới chân, chạy ra ngoài bằng A/D hoặc nhấn hướng và Space. Đứng yên trong lần tiếp theo để quan sát mất 1 HP, mất Combo và miễn sát thương 1 giây.
+4. Nhấn R khi đầy mana. Theo dõi khoảng nghỉ giữa hai đòn khi máu Boss giảm qua 700 và 400.
+
+### Giải thích trước lớp
+
+“Em dùng một vòng lặp để Boss lần lượt thả mưa táo và đánh bằng rễ. Coroutine cho phép em viết các bước theo thứ tự và chờ giữa từng bước. Với đòn rễ, em lưu vị trí người chơi ngay khi báo đỏ. Sau một giây em mới bật vùng va chạm. Nếu người chơi kịp chạy đi thì sẽ né được. Em dùng một biến đánh dấu để mỗi đòn chỉ trừ máu một lần.”
+
+Hai file chính là [BossController.cs](Assets/Scripts/Boss/BossController.cs) và [RootStrike.cs](Assets/Scripts/Boss/RootStrike.cs).
 
 ## Chạy thử và trình bày mốc 6
 

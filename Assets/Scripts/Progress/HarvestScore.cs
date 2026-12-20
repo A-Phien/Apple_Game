@@ -41,13 +41,19 @@ public class HarvestScore : MonoBehaviour
                 score = Mathf.Max(0, score + item.points);
                 break;
             case ItemType.Bomb:
-                combo = 0;
-                health.TakeDamage();
+                HitByHazard();
                 break;
             case ItemType.Heart:
                 health.Heal();
                 break;
         }
+    }
+
+    public void HitByHazard()
+    {
+        if (!IsAlive || game.State != GameState.Running) return;
+        combo = 0;
+        health.TakeDamage();
     }
 
     public void RewardBoss(int points)

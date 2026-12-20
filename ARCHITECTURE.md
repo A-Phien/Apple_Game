@@ -1,5 +1,21 @@
 # Kiến trúc Unity 2D
 
+## Mốc 7 · Điều khiển hai đòn Boss
+
+Mở Gameplay, chọn GameManager trong Hierarchy. Component Boss Controller đã tham chiếu BossHealth, ItemSpawner, Player, RootStrike, đèn cảnh báo và hai bảng thông báo tiếng Việt. GameManager gọi StartAttacks khi bắt đầu BossFight và StopAttacks khi kết thúc lượt.
+
+| Vị trí trong Unity | Cách kiểm tra |
+|---|---|
+| GameManager → Boss Controller | Rain Warning 0,65, Rain Duration 3, Root Warning 1, Root Duration 0,45. Các giá trị tính bằng giây |
+| Cây Boss → RainGlow | Tám điểm sáng trên tán. Hiện khi báo đòn và trong đợt mưa |
+| Canvas → HarvestHUD | rainNotice và rootNotice chỉ hiện theo trạng thái từng đòn |
+| RootStrike trong scene | Layer Hazard. BoxCollider2D có Is Trigger, Size (2, 2), Offset (0, 1). Harvest liên kết đến HarvestScore trong scene |
+| Assets/Prefabs/Hazards/RootStrike.prefab | Warning đánh dấu đúng khung va chạm. Roots là hình đòn đánh. Cả hai và collider đều tắt lúc bắt đầu |
+
+AttackLoop chờ giữa hai đòn, sau đó chạy lần lượt AppleRain và RootAttack. WaitForSeconds và Time.time đều tính theo thời gian chơi, nên Esc dừng cả cảnh báo và đòn đánh. Mưa dùng lại ItemSpawner.DropAt và nhóm 24 vật phẩm hiện có. Nếu điểm sinh đã có vật ở gần, hệ thống tìm điểm trống để giảm chồng hình.
+
+RootStrike.Warn ghi vị trí, Strike bật collider, Hide dọn đòn. Chỉ PlayerHurt mới tính trúng. Biến hitPlayer ngăn xử lý lặp trong một đòn. Bomb và RootStrike dùng chung HarvestScore.HitByHazard để xóa Combo và gọi PlayerHealth.TakeDamage.
+
 ## Mốc 6 · Boss mùa xuân
 
 Mở Gameplay trong Unity. Tất cả tham chiếu đã được gắn sẵn. BossRoot tắt khi mở scene để chờ GameManager chuyển giai đoạn.

@@ -1,5 +1,19 @@
 # Báo cáo kiểm thử
 
+## Mốc 7 · 21/12/2026
+
+Play Mode, Unity 6000.6.2f1 trên bản sao dự án. Lần cuối đạt 31 điều kiện, gồm kiểm tra từng vật phẩm và nút chơi lại. Đã đối chiếu 14 tệp với dự án chính. Nhật ký và mã thử tạm ở Logs/M7Tests.
+
+| Nhóm | Quan sát | Kết quả |
+|---|---|---|
+| Apple Rain | Không tấn công khi thu hoạch. Cảnh báo đo được 0,66 giây ở bước 0,02 giây. Đợt kiểm tra thả 6 vật xấu trong 3 giây. Đã thử riêng khi bật đồng thời sinh thường | PASS |
+| Root Strike | Không gây sát thương lúc báo đỏ. Sau 1 giây, thân chạm rễ mất 1 HP và Combo. Bomb ngay sau đó không trừ thêm. Collider tắt sau khoảng 0,45 giây | PASS |
+| Dash | Vùng đánh giữ X = −0,32. Người chơi lướt đến 2,68, vẫn còn 2 HP | PASS |
+| Nghỉ giữa đòn | Đã kiểm tra 4 giây, 3 giây tại 700 HP và 2,5 giây tại 400 HP. Đổi HP không cắt ngang đòn đang chạy | PASS |
+| Pause và kết thúc | Esc dừng lúc cảnh báo rễ và khi đang mưa. Thắng khi rễ đang bật hoặc đang mưa, chơi lại và thua giữa mưa đều dọn đòn | PASS |
+
+Lần đầu đo đợt mưa kéo dài 3,12 giây. Đã dùng mốc thời gian tính từ đầu đợt. Đã tách vị trí đứng khỏi đường bom để kiểm tra né rễ. Phím được mô phỏng, một số bài thử tắt sinh thường và thay đổi HP Boss trực tiếp. Chưa đánh giá độ khó qua một ván chơi tay hoặc chạy bản build Windows.
+
 ## Mốc 6 · 19/12/2026
 
 Unity 6000.6.2f1, Play Mode trong bản sao dự án, Direct3D 11. Lần chạy cuối đạt 30 điều kiện tự động. Đã đối chiếu 35 tệp với dự án chính. Nhật ký và mã thử tạm trong Logs/M6Tests.
