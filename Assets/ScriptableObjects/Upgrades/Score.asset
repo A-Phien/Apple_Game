@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c3ac12ae30877d4985c572716161b18, type: 3}
+  m_Name: Score
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  id: 4
+  title: "\u0110i\u1EC3m th\u01B0\u1EDFng"
+  icon: {fileID: 515837949, guid: cfdd059ddb514284c9a73a49027510f9, type: 3}
+  rarity: 0
+  maxRank: 3
+  stat: 4
+  percent: 10
+  effect: "+10% \u0111i\u1EC3m t\u1EEB t\xE1o"

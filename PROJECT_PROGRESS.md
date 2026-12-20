@@ -1,6 +1,6 @@
 # Tiến độ Apple Harvest
 
-**21/12/2026 · Mốc 7/15** — Đã thêm Apple Rain và Root Strike. Xem [báo cáo kiểm thử](TEST_REPORT.md). Chờ xác nhận trước khi triển khai mốc 8.
+**21/12/2026 · Mốc 8/15** — Đã thêm XP và 8 thẻ nâng cấp. Xem [báo cáo kiểm thử](TEST_REPORT.md). Chờ xác nhận trước khi triển khai mốc 9.
 
 | Mốc | Đầu ra cần nghiệm thu | Trạng thái |
 |---|---|---|
@@ -11,7 +11,7 @@
 | 5 | Thu hoạch 60 giây, HUD, pause, thua và chơi lại | Hoàn thành |
 | 6 | Boss 1000 HP, mana, R, đạn và chiến thắng | Hoàn thành |
 | 7 | Apple Rain và Root Strike có cảnh báo, né được | Hoàn thành |
-| 8 | XP và chọn thẻ, chơi trọn MVP mùa xuân | Chưa làm |
+| 8 | XP và chọn thẻ, chơi trọn MVP mùa xuân | Hoàn thành |
 | 9 | Q, E, 20 nâng cấp, vật phẩm hỗ trợ | Chưa làm |
 | 10 | Bão, khiên, táo ánh sáng, ba trạng thái Boss | Chưa làm |
 | 11 | Bốn mùa, thời tiết, biến thể Boss, kết thúc chiến dịch | Chưa làm |
@@ -19,6 +19,10 @@
 | 13 | Hình ảnh, hoạt ảnh, âm thanh và hiệu ứng | Chưa làm |
 | 14 | Kiểm thử hồi quy, cân bằng và đo hiệu năng | Chưa làm |
 | 15 | Bản Windows, mã nguồn, báo cáo, video và slide | Chưa làm |
+
+## Bàn giao mốc 8
+
+Đã nối XP từ thu hoạch đến Boss, chọn thẻ và đặt lại khi chơi lại. Xem [ảnh chọn thẻ](Docs/M8/M8Cards.png) và [hướng dẫn chạy thử](README.md). Chưa triển khai Q, E và các thẻ còn lại.
 
 ## Bàn giao mốc 7
 

@@ -1,0 +1,441 @@
+fileFormatVersion: 2
+guid: cfdd059ddb514284c9a73a49027510f9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1853091812240255975
+    second: UpgradeIcons_0
+  - first:
+      213: -3756019059309665670
+    second: UpgradeIcons_1
+  - first:
+      213: -2889678041515858806
+    second: UpgradeIcons_2
+  - first:
+      213: -6906745942558526650
+    second: UpgradeIcons_3
+  - first:
+      213: 7362465455875783212
+    second: UpgradeIcons_4
+  - first:
+      213: 686095400030572978
+    second: UpgradeIcons_5
+  - first:
+      213: 42108304028850019
+    second: UpgradeIcons_6
+  - first:
+      213: -1259146384207752979
+    second: UpgradeIcons_7
+  - first:
+      213: -9212228442085108240
+    second: UpgradeIcons_8
+  - first:
+      213: 6012119055133807157
+    second: UpgradeIcons_9
+  - first:
+      213: -7102370534733445332
+    second: UpgradeIcons_10
+  - first:
+      213: -39491536537507945
+    second: UpgradeIcons_11
+  - first:
+      213: 8427934016922531116
+    second: UpgradeIcons_12
+  - first:
+      213: 4841987198636760244
+    second: UpgradeIcons_13
+  - first:
+      213: -488513279062939179
+    second: UpgradeIcons_14
+  - first:
+      213: 5867938409816614722
+    second: UpgradeIcons_15
+  - first:
+      213: 8490816731486044849
+    second: UpgradeIcons_16
+  - first:
+      213: -8290342840950912019
+    second: UpgradeIcons_17
+  - first:
+      213: 8760166139922677159
+    second: UpgradeIcons_18
+  - first:
+      213: -6290847961906166766
+    second: UpgradeIcons_19
+  - first:
+      213: -1247688245777569315
+    second: UpgradeIcons_20
+  - first:
+      213: -518701702938660660
+    second: UpgradeIcons_21
+  - first:
+      213: 2534549266001180178
+    second: UpgradeIcons_22
+  - first:
+      213: -2679652506653560746
+    second: UpgradeIcons_23
+  - first:
+      213: 7564747762392907349
+    second: UpgradeIcons_24
+  - first:
+      213: 4361493002497184759
+    second: UpgradeIcons_25
+  - first:
+      213: -957147862853514238
+    second: UpgradeIcons_26
+  - first:
+      213: -8657569678921409211
+    second: UpgradeIcons_27
+  - first:
+      213: 8863896603124035754
+    second: UpgradeIcons_28
+  - first:
+      213: 5378551338882299122
+    second: UpgradeIcons_29
+  - first:
+      213: -8581138076779673550
+    second: UpgradeIcons_30
+  - first:
+      213: 8968478504112663444
+    second: UpgradeIcons_31
+  - first:
+      213: 3930174284404443900
+    second: UpgradeIcons_32
+  - first:
+      213: -1216398318845604521
+    second: UpgradeIcons_33
+  - first:
+      213: -8123812862963576982
+    second: UpgradeIcons_34
+  - first:
+      213: 4533122492906395833
+    second: UpgradeIcons_35
+  - first:
+      213: 1093544841643127128
+    second: UpgradeIcons_36
+  - first:
+      213: -184657733963029588
+    second: UpgradeIcons_37
+  - first:
+      213: -8389782984231066190
+    second: UpgradeIcons_38
+  - first:
+      213: -1747779608737027147
+    second: UpgradeIcons_39
+  - first:
+      213: 7149478138702234976
+    second: UpgradeIcons_40
+  - first:
+      213: -3612985629916590732
+    second: UpgradeIcons_41
+  - first:
+      213: -4079433777630456802
+    second: UpgradeIcons_42
+  - first:
+      213: 4020329005528323184
+    second: UpgradeIcons_43
+  - first:
+      213: -991869328230050304
+    second: UpgradeIcons_44
+  - first:
+      213: 8772836902346492377
+    second: UpgradeIcons_45
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Basket
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 444
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55390ade966c1a94b8e7e3242ffadaf4
+      internalID: -1990189627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Speed
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 444
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 293c0ed1fea41ca47ae924881c7d5c54
+      internalID: -2104032145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dash
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 444
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a55116b6f9f265a45b6ad23abb4abf79
+      internalID: -171557289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XP
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 444
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49bb161155d13304ab80771b88747a11
+      internalID: 1124608115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d26eff3f9f1f30b4284cbbf87b89afa8
+      internalID: 515837949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mana
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 0
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5384ef6413568b64eba4bdee3c262286
+      internalID: -1618491035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 0
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dcf1d67a55edc64688d521481f21504
+      internalID: 1888046740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoubleStrike
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 0
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0289b0a0feac6944b760a1734eb1a3e
+      internalID: 41556587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 77b72ea328fd8db4b9cbd46b17106803
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Basket: -1990189627
+      Dash: -171557289
+      DoubleStrike: 41556587
+      Mana: -1618491035
+      Power: 1888046740
+      Score: 515837949
+      Speed: -2104032145
+      XP: 1124608115
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

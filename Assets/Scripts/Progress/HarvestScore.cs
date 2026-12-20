@@ -5,6 +5,8 @@ public class HarvestScore : MonoBehaviour
     [SerializeField] PlayerHealth health;
     [SerializeField] GameManager game;
     [SerializeField] ManaManager mana;
+    [SerializeField] XPManager xp;
+    [SerializeField] UpgradeManager upgrades;
     [SerializeField] int score;
     [SerializeField] int combo;
 
@@ -28,13 +30,20 @@ public class HarvestScore : MonoBehaviour
             return;
         }
 
-        if (fighting) mana.AddMana(item.mana);
+        if (fighting)
+        {
+            int amount = item.mana;
+            if (item.type == ItemType.Apple) amount = amount * upgrades.Percent(Stat.Mana) / 100;
+            mana.AddMana(amount);
+        }
 
         switch (item.type)
         {
             case ItemType.Apple:
                 combo++;
-                score += Mathf.FloorToInt(item.points * ComboMultiplier());
+                // Chỉ làm tròn sau khi đã nhân cả combo và thưởng điểm.
+                score += Mathf.FloorToInt(item.points * ComboMultiplier() * upgrades.Percent(Stat.Score) / 100f);
+                xp.AddXP(item.xp * upgrades.Percent(Stat.XP) / 100);
                 break;
             case ItemType.CorruptedApple:
                 combo = 0;
@@ -54,6 +63,11 @@ public class HarvestScore : MonoBehaviour
         if (!IsAlive || game.State != GameState.Running) return;
         combo = 0;
         health.TakeDamage();
+    }
+
+    public void RewardInsteadOfCard()
+    {
+        score += 100;
     }
 
     public void RewardBoss(int points)

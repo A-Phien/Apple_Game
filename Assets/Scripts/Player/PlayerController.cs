@@ -22,8 +22,26 @@ public class PlayerController : MonoBehaviour
 
     public float DashRemaining => Mathf.Max(0, nextDashTime - Time.time);
 
+    public float Speed { get; private set; }
+    public float Cooldown { get; private set; }
+    float extraWidth;
+
+    public void ApplyUpgrades(UpgradeManager upgrades)
+    {
+        Speed = Mathf.Min(12f, moveSpeed * upgrades.Percent(Stat.MoveSpeed) / 100f);
+        Cooldown = Mathf.Max(1f, dashCooldown * upgrades.Percent(Stat.DashCooldown) / 100f);
+
+        // Phóng to cả hình giỏ và vùng hứng. Chừa thêm chỗ ở mép màn hình.
+        Transform basket = transform.Find("Basket");
+        float scale = Mathf.Min(1.6f, upgrades.Percent(Stat.BasketWidth) / 100f);
+        basket.localScale = new Vector3(scale, 1, 1);
+        extraWidth = basket.GetComponent<BoxCollider2D>().size.x * (scale - 1) / 2;
+    }
+
     void Awake()
     {
+        Speed = moveSpeed;
+        Cooldown = dashCooldown;
         body = GetComponent<Rigidbody2D>();
         health = GetComponent<PlayerHealth>();
         mainCamera = Camera.main;
@@ -51,7 +69,7 @@ public class PlayerController : MonoBehaviour
         if (keys.spaceKey.wasPressedThisFrame && Time.time >= nextDashTime)
         {
             dashTimeLeft = dashDuration;
-            nextDashTime = Time.time + dashCooldown;
+            nextDashTime = Time.time + Cooldown;
         }
     }
 
@@ -59,7 +77,7 @@ public class PlayerController : MonoBehaviour
     {
         if (health.HP == 0) return;
 
-        float step = direction * moveSpeed * Time.fixedDeltaTime;
+        float step = direction * Speed * Time.fixedDeltaTime;
         if (dashTimeLeft > 0)
         {
             // Bước cuối chỉ dùng thời gian còn lại để không lướt quá xa.
@@ -70,11 +88,10 @@ public class PlayerController : MonoBehaviour
         }
 
         // Giữ người và giỏ trong hai mép camera, chỉ thay đổi X.
-        float limit = mainCamera.orthographicSize * mainCamera.aspect - halfWidth;
+        float limit = mainCamera.orthographicSize * mainCamera.aspect - halfWidth - extraWidth;
         float center = mainCamera.transform.position.x;
         Vector2 position = body.position;
         position.x = Mathf.Clamp(position.x + step, center - limit, center + limit);
         body.MovePosition(position);
     }
 }
-

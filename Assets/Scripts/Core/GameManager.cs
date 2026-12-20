@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public enum RunPhase { Harvest, BossIntro, BossFight, Victory, GameOver }
-public enum GameState { Running, Paused, Ended }
+public enum GameState { Running, Paused, SelectingUpgrade, Ended }
 
 [DefaultExecutionOrder(-100)]
 public class GameManager : MonoBehaviour
@@ -13,6 +13,11 @@ public class GameManager : MonoBehaviour
     [SerializeField] HarvestHUD hud;
     [SerializeField, Min(1)] float harvestDuration = 60f;
     [SerializeField, Min(0)] float finishDelay = 3f;
+
+    [Header("Level")]
+    [SerializeField] XPManager xp;
+    [SerializeField] UpgradeManager upgrades;
+    [SerializeField] UpgradePanel panel;
 
     [Header("Boss")]
     [SerializeField] BossHealth boss;
@@ -46,6 +51,8 @@ public class GameManager : MonoBehaviour
             EndRun(false);
             return;
         }
+
+        if (State == GameState.SelectingUpgrade || xp.PendingChoices > 0) return;
 
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
@@ -92,8 +99,42 @@ public class GameManager : MonoBehaviour
     // Kiểm tra sau khi đạn di chuyển, không đợi thêm một bước vật lý.
     void LateUpdate()
     {
-        if (Phase == RunPhase.BossFight && boss.HP == 0)
-            EndRun(harvest.IsAlive);
+        if (State != GameState.Running || restarting) return;
+        if (!harvest.IsAlive) EndRun(false);
+        else if (Phase == RunPhase.BossFight && boss.HP == 0) EndRun(true);
+        else if (xp.PendingChoices > 0) ShowNextChoice();
+    }
+
+    void ShowNextChoice()
+    {
+        while (xp.PendingChoices > 0)
+        {
+            upgrades.Draw();
+            if (upgrades.choices.Count > 0)
+            {
+                State = GameState.SelectingUpgrade;
+                Time.timeScale = 0;
+                spawner.enabled = false;
+                panel.Show(xp.Level - xp.PendingChoices + 1);
+                return;
+            }
+
+            harvest.RewardInsteadOfCard();
+            xp.FinishChoice();
+        }
+
+        panel.gameObject.SetActive(false);
+        State = GameState.Running;
+        Time.timeScale = 1;
+        spawner.enabled = TimeLeft > 0 || Phase == RunPhase.BossFight;
+    }
+
+    public void Choose(int index)
+    {
+        if (State != GameState.SelectingUpgrade) return;
+        upgrades.Apply(index);
+        xp.FinishChoice();
+        ShowNextChoice();
     }
 
     bool HasFallingItems()
@@ -107,6 +148,7 @@ public class GameManager : MonoBehaviour
     {
         if (State == GameState.Ended || restarting) return;
 
+        if (State == GameState.SelectingUpgrade || xp.PendingChoices > 0) return;
         bool pause = State == GameState.Running;
         State = pause ? GameState.Paused : GameState.Running;
         Time.timeScale = pause ? 0 : 1;

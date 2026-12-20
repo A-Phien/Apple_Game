@@ -1,5 +1,9 @@
 # Nguồn tài nguyên
 
+## Mốc 8 · 21/12/2026
+
+Assets/Art/UI/UpgradeIcons.png là ảnh tạm tạo bằng công cụ tạo ảnh OpenAI từ mô tả bằng chữ. Unity tách thành tám sprite. Giao diện dùng lại Orchard, Round và Solid. Các ảnh Docs/M8 chụp từ Unity Play Mode với dữ liệu thử.
+
 ## Mốc 7 · 21/12/2026
 
 Sprite `Assets/Art/Bosses/RootStrike.png` được tạo riêng bằng công cụ tạo ảnh OpenAI từ mô tả bằng chữ. Cảnh báo trên tán dùng lại Purification, vùng đỏ dùng Solid, bảng thông báo dùng font Orchard và khung Round. Không thêm âm thanh.

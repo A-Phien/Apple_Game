@@ -9,6 +9,11 @@ public class HarvestHUD : MonoBehaviour
     [SerializeField] PlayerController player;
     [SerializeField] HarvestScore harvest;
 
+    [Header("Level")]
+    [SerializeField] XPManager xp;
+    [SerializeField] TMP_Text level;
+    [SerializeField] Image xpFill;
+
     [Header("HUD")]
     [SerializeField] Image[] hearts;
     [SerializeField] TMP_Text score;
@@ -30,6 +35,8 @@ public class HarvestHUD : MonoBehaviour
         for (int i = 0; i < hearts.Length; i++)
             hearts[i].color = i < health.HP ? Color.white : Color.gray;
 
+        level.SetText("Cấp {0}      {1} / {2} XP", xp.Level, xp.XP, xp.RequiredXP);
+        xpFill.fillAmount = (float)xp.XP / xp.RequiredXP;
         score.SetText("{0}", harvest.Score);
         combo.SetText("COMBO  {0}", harvest.Combo);
 
@@ -69,7 +76,7 @@ public class HarvestHUD : MonoBehaviour
     {
         ShowPause(false);
         resultTitle.text = survived ? "Chiến thắng mùa xuân!" : "Hết máu!";
-        resultScore.SetText("Điểm của bạn: {0}", harvest.Score);
+        resultScore.text = $"Điểm {harvest.Score}     Cấp {xp.Level}";
         resultPanel.SetActive(true);
     }
 }

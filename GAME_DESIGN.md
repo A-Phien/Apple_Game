@@ -1,5 +1,18 @@
 # Luật chơi · GDD V2.0
 
+## Mốc 8 · Kinh nghiệm và nâng cấp trong ván
+
+Bắt đầu cấp 1, XP bằng 0. Táo đỏ, xanh, vàng lần lượt cho 10, 20, 50 XP trong cả hai pha, độc lập với combo. Ngưỡng đầu là 100, mỗi cấp sau tăng thêm 50. Giữ XP dư và nhận một lượt chọn mỗi cấp.
+
+| Nhóm | Thẻ và tác dụng mỗi hạng | Hạng tối đa |
+|---|---|---|
+| Thường | Giỏ khổng lồ tăng 15% chiều rộng giỏ, Thần tốc tăng 10% tốc độ, Thở đều giảm 10% hồi Lướt | 3 |
+| Thường | Mùa bội thu tăng 10% XP, Điểm thưởng tăng 10% điểm táo tốt | 3 |
+| Hiếm | Giỏ tinh khiết tăng 15% mana từ táo tốt, Phép mạnh tăng 25% sát thương R | 3 |
+| Sử thi | Song kích tăng 50% sát thương R | 1 |
+
+Mỗi lần rút chọn nhóm theo trọng số 70/25/5 rồi chọn đều trong nhóm. Bỏ nhóm rỗng, thẻ đủ hạng và thẻ đã rút trong lượt. Nếu còn dưới ba thẻ thì hiện hết, nếu không còn thì cộng 100 điểm. Phần trăm cùng chỉ số cộng dồn trên giá trị gốc. Làm tròn xuống sau khi tính thưởng, riêng điểm tính cả combo trước khi làm tròn. Giới hạn tốc độ 12, giỏ 1,6 lần, hồi Lướt tối thiểu 1 giây, sát thương tối đa 300. Lượt lướt và viên đạn đã tạo giữ thông số cũ.
+
 Mốc 7 bắt đầu bằng Apple Rain sau 4 giây chiến đấu. Tán sáng tím trước 0,65 giây, sau đó thêm 5–7 bom và táo hỏng trong 3 giây. Vật phẩm thường tiếp tục rơi. Root Strike lấy vị trí người chơi lúc báo đỏ, vùng rộng 2 đơn vị. Sau 1 giây, rễ gây sát thương trong 0,45 giây. Chạm thân trừ 1 HP và xóa Combo, áp dụng miễn sát thương chung với bom. Dash không tự miễn sát thương.
 
 Hai đòn luân phiên. Boss còn trên 70% máu thì nghỉ 4 giây giữa hai đòn, trên 40% đến 70% nghỉ 3 giây, còn 40% trở xuống nghỉ 2,5 giây. Đổi nhịp sau đòn hiện tại. Bão và khiên thuộc mốc 10.

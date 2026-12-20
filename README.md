@@ -2,7 +2,7 @@
 
 Đồ án Unity 2D của A Phiên cho Windows PC, khung hình 16:9, mục tiêu 1920 × 1080. [GDD V2.0](Apple_Harvest_Magical_Orchard_GDD_V2.docx) là đặc tả chính thức. V2 được ưu tiên khi có khác biệt với V1.
 
-**Mốc 7/15 · Né đòn Boss.** Mở Gameplay, bấm Play và nhấp vào cửa sổ Game để điều khiển. Sống sót qua lượt thu hoạch để chiến đấu với Cổ Thụ Hắc Ám.
+**Mốc 8/15 · Lên cấp và chọn thẻ.** Mở Gameplay, bấm Play và nhấp vào cửa sổ Game để điều khiển. Sống sót qua lượt thu hoạch để chiến đấu với Cổ Thụ Hắc Ám.
 
 ## Mở và kiểm tra trong Unity
 
@@ -11,6 +11,19 @@
 3. Chọn Game View 16:9 hoặc 1920 × 1080. Trong Scene View bật Gizmos để xem chín vòng tròn xanh dưới tán và hai đường đánh dấu mặt đất, vùng thu hồi.
 4. Chọn **Apple Harvest → Validate Spring Map**. Xem kết quả trong Window → General → Console. Thông báo thành công bắt đầu bằng `Spring map PASS`.
 5. Các prefab đã được đặt sẵn. Xem [hướng dẫn Inspector](ARCHITECTURE.md) trước khi sửa. Giữ nguyên Input System Package (New).
+
+## Chạy thử và trình bày mốc 8
+
+1. Hứng táo tốt để đầy thanh XP ở góc trên bên phải. Muốn trình bày nhanh, khi đang Play chọn **Harvest → XP Manager → ⋮ → Test Level Up**. Đây là lệnh thử trong Editor.
+2. Đọc tên, tác dụng và hạng sắp nhận. Nhấp một thẻ hoặc nhấn 1, 2, 3 ở hàng phím số. Esc không bỏ qua lựa chọn. Nếu lên hai cấp thì chọn lần lượt hai lần.
+3. Thử chọn Giỏ khổng lồ khi xuất hiện. Trong Hierarchy xem Player → Basket. Scale X tăng từ 1 lên 1,15 ở hạng đầu. Chơi lại để kiểm tra giỏ về 1, cấp về 1 và XP về 0.
+4. [Xem thanh XP](Docs/M8/M8HUD.png) · [Chọn thẻ](Docs/M8/M8Cards.png) · [Đánh Boss](Docs/M8/M8Boss.png) · [Kết quả](Docs/M8/M8Win.png)
+
+### Giải thích trước lớp
+
+“Em để mỗi loại táo có sẵn lượng kinh nghiệm riêng. Ví dụ em đang có 70 XP và hứng táo vàng được 50 XP. Em trừ 100 để lên cấp 2, còn 20 XP cho cấp sau. Game dừng để em chọn một thẻ. Em lưu số lần chọn trong ván, nên khi chơi lại em có thể dùng lại dữ liệu thẻ ban đầu.”
+
+Các ví dụ ở mốc 6 và 7 dùng chỉ số gốc trước khi nhận thẻ.
 
 ## Chạy thử và trình bày mốc 7
 

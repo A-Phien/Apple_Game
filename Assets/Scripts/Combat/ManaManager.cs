@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class ManaManager : MonoBehaviour
 {
     [SerializeField] GameManager game;
+    [SerializeField] UpgradeManager upgrades;
     [SerializeField] BossHealth boss;
     [SerializeField] Transform castPoint;
     [SerializeField] PurificationShot projectile;
@@ -38,7 +39,8 @@ public class ManaManager : MonoBehaviour
             // Mỗi lần bắn tạo một đạn với sát thương riêng.
             var shot = Instantiate(projectile, castPoint.position, Quaternion.identity, transform);
             shotCount++;
-            shot.Launch(boss, damage, shotCount);
+            int power = Mathf.Min(300, damage * upgrades.Percent(Stat.ShotDamage) / 100);
+            shot.Launch(boss, power, shotCount);
         }
 
         glow.SetActive(Ready);

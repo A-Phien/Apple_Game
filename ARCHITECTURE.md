@@ -1,5 +1,19 @@
 # Kiến trúc Unity 2D
 
+## Mốc 8 · XP và thẻ nâng cấp
+
+Scene Gameplay đã được cấu hình sẵn. Giữ nguyên Player.prefab và FallingItem.prefab.
+
+| GameObject | Component và Inspector |
+|---|---|
+| Harvest | XP Manager giữ XP, cấp và số lượt chờ. Upgrade Manager có Player và Cards gồm 8 asset khác ID trong Assets/ScriptableObjects/Upgrades. Harvest Score tham chiếu cả hai |
+| GameManager | Nhóm Level trỏ tới hai component trên Harvest và Upgrade Panel của Canvas. Trên GameObject Combat, Mana Manager dùng cùng Upgrade Manager để tính sát thương lúc bắn |
+| Canvas | Harvest HUD tham chiếu XP Manager, LevelHUD/Level và LevelHUD/XP. Image XP dùng Filled, Horizontal, Left |
+| Canvas/UpgradePanel | Tắt sẵn. Mỗi phần tử Views trỏ tới một nút, hình và các dòng chữ. Button On Click gọi UpgradePanel.Select với chỉ số 0, 1, 2 |
+| Player/Basket | Scale X thay đổi khi chơi, cùng tác động lên hình giỏ và BoxCollider2D. Giữ tên Basket vì PlayerController tìm theo tên này |
+
+HarvestScore.Resolve cộng XP khi hứng táo tốt. GameManager.LateUpdate xét kết quả rồi mới mở bảng. SelectingUpgrade giữ nguyên RunPhase và đặt Time.timeScale về 0. UpgradeManager.Draw bốc thẻ, Apply tăng hạng. Percent trả về 100 cộng tổng phần trăm của cùng một chỉ số. Ví dụ 125 nghĩa là dùng 125% giá trị gốc. Đổi Percent trong asset cần sửa cả Effect để khớp chữ trên thẻ.
+
 ## Mốc 7 · Điều khiển hai đòn Boss
 
 Mở Gameplay, chọn GameManager trong Hierarchy. Component Boss Controller đã tham chiếu BossHealth, ItemSpawner, Player, RootStrike, đèn cảnh báo và hai bảng thông báo tiếng Việt. GameManager gọi StartAttacks khi bắt đầu BossFight và StopAttacks khi kết thúc lượt.

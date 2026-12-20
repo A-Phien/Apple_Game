@@ -1,5 +1,19 @@
 # Báo cáo kiểm thử
 
+## Mốc 8 · 21/12/2026
+
+Unity 6000.6.2f1, Play Mode trên bản sao dự án. Spring map PASS và 28/28 kiểm tra đạt. Đối chiếu SHA-256 của 33 tệp trong Assets với bản đã thử. Nhật ký và mã thử cục bộ ở Logs/M8Tests.
+
+| Nhóm | Kết quả quan sát |
+|---|---|
+| XP | Thả táo vàng vào giỏ qua vật lý được 50 XP. Tổng 120 XP cho cấp 2 và dư 20/150. Cộng tiếp 340 được cấp 4, dư 10/250 và chờ hai lượt |
+| Rút thẻ | 10.000 lượt không trùng ID trong cùng bộ ba. Thẻ đầu có 6.956 thường, 2.550 hiếm, 494 sử thi |
+| Điều khiển | Tạm dừng thường, Esc khi chọn, nút đầu bằng chuột mô phỏng qua raycast, phím 2 và 3, chặn chọn liên tiếp. Đạn đang bay đứng yên khi chọn rồi tiếp tục |
+| Hạng tối đa | Giỏ ×1,45, tốc độ 9,1, hồi Lướt 2,1 giây. Táo vàng khi combo 1 cho 65 điểm, 65 XP, 72 mana. Táo hỏng trừ 20 mana. R gây 225 sát thương |
+| Kết thúc | Hết 22 hạng được 100 điểm thay thẻ. Thắng Boss và chơi lại trở về cấp 1, 0 XP, hạng 0. Hết máu cùng lúc lên cấp vẫn thua |
+
+Bài thử chủ động cấp XP và mana, tắt sinh vật phẩm ở một số bước, tăng tốc qua phần chờ và áp thẻ trực tiếp để kiểm tra giới hạn. Chưa đánh giá cân bằng bằng một ván chơi tay hoặc chạy bản Windows.
+
 ## Mốc 7 · 21/12/2026
 
 Play Mode, Unity 6000.6.2f1 trên bản sao dự án. Lần cuối đạt 31 điều kiện, gồm kiểm tra từng vật phẩm và nút chơi lại. Đã đối chiếu 14 tệp với dự án chính. Nhật ký và mã thử tạm ở Logs/M7Tests.
