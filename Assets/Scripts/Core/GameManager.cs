@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-public enum RunPhase { Harvest, BossIntro, BossFight, Victory, GameOver }
+public enum RunPhase { Harvest, BossIntro, BossFight, SeasonClear, Victory, GameOver }
 public enum GameState { Running, Paused, SelectingUpgrade, Ended }
 
 [DefaultExecutionOrder(-100)]
@@ -24,7 +24,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] BossController attacks;
     [SerializeField] ManaManager mana;
     [SerializeField] GameObject orchard;
-    [SerializeField] SpriteRenderer sky;
+    [SerializeField] SeasonManager seasons;
+    [SerializeField] WeatherController weather;
     [SerializeField] float introDuration = 2f;
     [SerializeField] int bossReward = 500;
 
@@ -38,7 +39,21 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1;
         State = GameState.Running;
+    }
+
+    void Start()
+    {
+        BeginSeason(0);
+    }
+
+    void BeginSeason(int index)
+    {
+        Phase = RunPhase.Harvest;
+        waitTime = 0;
         TimeLeft = harvestDuration;
+        orchard.SetActive(true);
+        seasons.Begin(index);
+        harvest.Skills.ResetSkills();
     }
 
     void Update()
@@ -49,6 +64,17 @@ public class GameManager : MonoBehaviour
         if (!harvest.IsAlive)
         {
             EndRun(false);
+            return;
+        }
+
+        if (Phase == RunPhase.SeasonClear)
+        {
+            waitTime += Time.deltaTime;
+            if (waitTime >= 2)
+            {
+                if (seasons.IsLast) EndRun(true);
+                else BeginSeason(seasons.Index + 1);
+            }
             return;
         }
 
@@ -69,13 +95,18 @@ public class GameManager : MonoBehaviour
             if (waitTime >= introDuration)
             {
                 Phase = RunPhase.BossFight;
+                weather.Begin(seasons.Current);
                 spawner.StartBoss(boss.spawnPoints);
                 attacks.StartAttacks();
             }
             return;
         }
 
-        TimeLeft = Mathf.Max(0, TimeLeft - Time.deltaTime);
+        if (TimeLeft > 0)
+        {
+            TimeLeft = Mathf.Max(0, TimeLeft - Time.deltaTime);
+            if (TimeLeft == 0) weather.StopWeather();
+        }
         if (TimeLeft > 0) return;
 
         // Hết giờ chỉ ngừng sinh mới. Táo trên màn hình vẫn rơi tối đa 3 giây.
@@ -91,7 +122,9 @@ public class GameManager : MonoBehaviour
         waitTime = 0;
         ClearItems();
         orchard.SetActive(false);
-        sky.color = new Color(.54f, .45f, .75f);
+        seasons.ShowBossSky();
+        boss.Prepare(seasons.Current);
+        attacks.ResetPhase();
         boss.gameObject.SetActive(true);
         mana.Clear();
     }
@@ -101,7 +134,8 @@ public class GameManager : MonoBehaviour
     {
         if (State != GameState.Running || restarting) return;
         if (!harvest.IsAlive) EndRun(false);
-        else if (Phase == RunPhase.BossFight && boss.HP == 0) EndRun(true);
+        else if (Phase == RunPhase.SeasonClear) return;
+        else if (Phase == RunPhase.BossFight && boss.HP == 0) CompleteSeason();
         else if (xp.PendingChoices > 0) ShowNextChoice();
     }
 
@@ -146,6 +180,7 @@ public class GameManager : MonoBehaviour
 
     public void TogglePause()
     {
+        if (Phase == RunPhase.SeasonClear) return;
         if (State == GameState.Ended || restarting) return;
 
         if (State == GameState.SelectingUpgrade || xp.PendingChoices > 0) return;
@@ -163,22 +198,47 @@ public class GameManager : MonoBehaviour
             item.gameObject.SetActive(false);
     }
 
+    void StopGameplay()
+    {
+        attacks.StopAttacks();
+        weather.StopWeather();
+        ClearItems();
+        mana.Clear();
+        harvest.Skills.ResetSkills();
+    }
+
+    void CompleteSeason()
+    {
+        Phase = RunPhase.SeasonClear;
+        waitTime = 0;
+        StopGameplay();
+        boss.gameObject.SetActive(false);
+        int reward = bossReward * (seasons.Index + 1);
+        harvest.RewardBoss(reward);
+        seasons.ShowClear(reward);
+    }
+
     void EndRun(bool survived)
     {
         State = GameState.Ended;
-        attacks.StopAttacks();
+        if (!survived) StopGameplay();
+        seasons.HideClear();
         Phase = survived ? RunPhase.Victory : RunPhase.GameOver;
-        ClearItems();
-        mana.Clear();
-        if (survived)
-        {
-            boss.gameObject.SetActive(false);
-            harvest.RewardBoss(bossReward);
-        }
 
         Time.timeScale = 0;
         hud.ShowResult(survived);
     }
+
+#if UNITY_EDITOR
+    [ContextMenu("Test Finish Harvest")]
+    void FinishHarvest()
+    {
+        if (!Application.isPlaying || Phase != RunPhase.Harvest || State != GameState.Running) return;
+        TimeLeft = 0;
+        weather.StopWeather();
+        ShowBoss();
+    }
+#endif
 
     public void Restart()
     {

@@ -41,6 +41,24 @@ public class PlayerController : MonoBehaviour
         extraWidth = basket.GetComponent<BoxCollider2D>().size.x * (scale - 1) / 2;
     }
 
+    SeasonData season;
+    float velocity;
+    bool canMove = true;
+
+    public void StartSeason(SeasonData data)
+    {
+        season = data;
+        canMove = true;
+    }
+
+    public void FinishSeason()
+    {
+        canMove = false;
+        direction = 0;
+        velocity = dashTimeLeft = nextDashTime = 0;
+        health.ClearDamageFlash();
+    }
+
     void Awake()
     {
         Distance = dashDistance;
@@ -54,7 +72,7 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         // Giữ nguyên hướng khi đang lướt.
-        if (dashTimeLeft > 0 || Time.timeScale == 0 || health.HP == 0) return;
+        if (!canMove || dashTimeLeft > 0 || Time.timeScale == 0 || health.HP == 0) return;
 
         direction = 0;
         Keyboard keys = Keyboard.current;
@@ -80,9 +98,18 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (health.HP == 0) return;
+        if (!canMove || health.HP == 0) return;
 
-        float step = direction * Speed * Time.fixedDeltaTime;
+        float target = direction * Speed;
+        if (season.season == Season.Winter)
+        {
+            // Trên băng, tốc độ thay đổi từ từ kể cả khi nhả phím.
+            float rate = direction == 0 ? season.braking : season.acceleration;
+            velocity = Mathf.MoveTowards(velocity, target, rate * Time.fixedDeltaTime);
+        }
+        else velocity = target;
+
+        float step = velocity * Time.fixedDeltaTime;
         if (dashTimeLeft > 0)
         {
             // Bước cuối chỉ dùng thời gian còn lại để không lướt quá xa.
@@ -97,6 +124,7 @@ public class PlayerController : MonoBehaviour
         float center = mainCamera.transform.position.x;
         Vector2 position = body.position;
         position.x = Mathf.Clamp(position.x + step, center - limit, center + limit);
+        if (Mathf.Abs(position.x - center) >= limit) velocity = 0;
         body.MovePosition(position);
     }
 }

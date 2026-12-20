@@ -34,11 +34,15 @@ public class BossController : MonoBehaviour
     bool usedShield;
     int nextAttack;
 
-    public void StartAttacks()
+    public void ResetPhase()
     {
         usedShield = false;
         nextAttack = 0;
         Phase = BossPhase.Calm;
+    }
+
+    public void StartAttacks()
+    {
         StartCoroutine(AttackLoop());
     }
 

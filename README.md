@@ -2,7 +2,7 @@
 
 Đồ án Unity 2D của A Phiên cho Windows PC, khung hình 16:9, mục tiêu 1920 × 1080. [GDD V2.0](Apple_Harvest_Magical_Orchard_GDD_V2.docx) là đặc tả chính thức. V2 được ưu tiên khi có khác biệt với V1.
 
-**Mốc 10/15 · Bão ma thuật và khiên Boss.** Mở Gameplay, bấm Play và nhấp vào cửa sổ Game để điều khiển. Sống sót qua lượt thu hoạch để chiến đấu với Cổ Thụ Hắc Ám.
+**Mốc 11/15 · Chiến dịch bốn mùa.** Mở Gameplay, bấm Play và nhấp vào cửa sổ Game để điều khiển. Hứng táo và hạ lần lượt bốn Cổ Thụ để chiến thắng.
 
 ## Mở và kiểm tra trong Unity
 
@@ -11,6 +11,24 @@
 3. Chọn Game View 16:9 hoặc 1920 × 1080. Trong Scene View bật Gizmos để xem chín vòng tròn xanh dưới tán và hai đường đánh dấu mặt đất, vùng thu hồi.
 4. Chọn **Apple Harvest → Validate Spring Map**. Xem kết quả trong Window → General → Console. Thông báo thành công bắt đầu bằng `Spring map PASS`.
 5. Các prefab đã được đặt sẵn. Xem [hướng dẫn Inspector](ARCHITECTURE.md) trước khi sửa. Giữ nguyên Input System Package (New).
+
+## Chạy thử và trình bày mốc 11
+
+1. Mở Gameplay và nhấn Play. Mỗi mùa có 60 giây thu hoạch. Để xem nhanh bản đồ, trong Play Mode chọn GameManager → Game Manager → ⋮ → **Test Finish Harvest**.
+2. Đợi hết cảnh báo Boss. Trong Hierarchy tìm t:BossHealth, chọn cây đang hoạt động. Tại Boss Health → ⋮ chọn **Test Defeat Boss**. Sau bảng kết quả 2 giây, mùa tiếp theo tự bắt đầu. Hai lệnh này chỉ có trong Unity Editor.
+3. Để xem thời tiết, ở lại mùa xuân 6 giây, mùa hè 12 giây và mùa thu 10 giây. Mùa đông thử chạy rồi nhả phím. Dùng Space khi cần né nhanh.
+4. Hạ Boss cuối để xem [chiến thắng](Docs/M11/M11Victory.png). Chơi lại sẽ bắt đầu từ mùa xuân.
+
+| Mùa | Vườn | Boss |
+|---|---|---|
+| Xuân | [Gió nhẹ](Docs/M11/M11Map0.png) | [Hắc Ám](Docs/M11/M11Boss0.png) |
+| Hè | [Vườn hè](Docs/M11/M11Map1.png) và [sét](Docs/M11/M11Thunder.png) | [Lôi Điện](Docs/M11/M11Boss1.png) |
+| Thu | [Lá đỏ](Docs/M11/M11Map2.png) | [Hoàng Kim](Docs/M11/M11Boss2.png) |
+| Đông | [Mặt băng](Docs/M11/M11Map3.png) | [Băng Giá](Docs/M11/M11Boss3.png) |
+
+### Nếu cô hỏi vì sao chuyển mùa mà vẫn giữ được điểm
+
+“Em dùng chung một scene Gameplay. Khi Boss hết máu, hàm CompleteSeason dọn vật phẩm, cộng thưởng và hồi một tim. Sau hai giây, BeginSeason lấy cấu hình tiếp theo trong danh sách. Em chỉ thay hình và thông số cần thiết nên đối tượng đang giữ điểm, XP và thẻ vẫn còn. Sau mùa đông, game chuyển sang Victory.”
 
 ## Chạy thử và trình bày mốc 10
 

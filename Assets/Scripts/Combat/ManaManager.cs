@@ -50,6 +50,7 @@ public class ManaManager : MonoBehaviour
 
     public void Clear()
     {
+        nextShotTime = 0;
         Mana = 0;
         glow.SetActive(false);
         foreach (Transform shot in transform) Destroy(shot.gameObject);

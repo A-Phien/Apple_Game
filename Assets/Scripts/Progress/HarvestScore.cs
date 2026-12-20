@@ -13,7 +13,8 @@ public class HarvestScore : MonoBehaviour
     [SerializeField] PlayerSkills skills;
     [SerializeField] BossHealth boss;
     [SerializeField] BossController attacks;
-    public float Wind => attacks.Wind;
+    [SerializeField] WeatherController weather;
+    public float Wind => attacks.Wind != 0 ? attacks.Wind : weather.Wind;
     public PlayerSkills Skills => skills;
 
     public int Score => score;
@@ -93,6 +94,7 @@ public class HarvestScore : MonoBehaviour
     {
         score += points;
         health.Heal();
+        if (upgrades.Bonus(Stat.Shield) > 0) health.GiveShield();
     }
 
     float ComboMultiplier()

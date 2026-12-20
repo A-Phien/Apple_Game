@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a38bf36340f2b6a44b729a9bec43a583, type: 3}
+  m_Name: Autumn
+  m_EditorClassIdentifier: Assembly-CSharp::SeasonData
+  season: 2
+  title: "M\xF9a thu"
+  background: {fileID: -807693286, guid: d526b320f02dbc74a978f8ded9386890, type: 3}
+  tree: {fileID: 1033760174, guid: 1a6617a7b924bf8408eb427adf84497b, type: 3}
+  boss: {fileID: 11400000, guid: ede1e2e700ecd404ea6b07182eafa3d7, type: 2}
+  bossTree: {fileID: 872829675, guid: f4c6f34fdd5e00c48bf1af40f97d2e4e, type: 3}
+  bossSky: {r: 0.73333335, g: 0.5254902, b: 0.42745098, a: 1}
+  harvestInterval: 1.05
+  bossInterval: 0.85
+  fallMultiplier: 1.3
+  windSpeed: 0.35
+  lightningInterval: 12
+  acceleration: 8
+  braking: 6

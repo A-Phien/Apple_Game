@@ -22,6 +22,11 @@ public class PlayerSkills : MonoBehaviour
     public float Radius { get; private set; }
     public Vector2 Center => basket.position;
 
+    public void ResetSkills()
+    {
+        nextQ = nextE = gravityEnd = slowEnd = 0;
+    }
+
     void Update()
     {
         if (game.State != GameState.Running) return;

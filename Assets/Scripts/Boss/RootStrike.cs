@@ -6,7 +6,16 @@ public class RootStrike : MonoBehaviour
     [SerializeField] GameObject roots;
     [SerializeField] BoxCollider2D hitbox;
     [SerializeField] HarvestScore harvest;
+    [SerializeField] GameObject lightning;
+    [SerializeField] SpriteRenderer rootArt;
+    bool useLightning;
     bool hitPlayer;
+
+    public void SetSeason(Season season)
+    {
+        useLightning = season == Season.Summer;
+        rootArt.color = season == Season.Winter ? Color.cyan : Color.white;
+    }
 
     public void Warn(float x)
     {
@@ -18,7 +27,8 @@ public class RootStrike : MonoBehaviour
     {
         hitPlayer = false;
         warning.SetActive(false);
-        roots.SetActive(true);
+        roots.SetActive(!useLightning);
+        lightning.SetActive(useLightning);
         hitbox.enabled = true;
     }
 
@@ -34,6 +44,7 @@ public class RootStrike : MonoBehaviour
     {
         hitbox.enabled = false;
         roots.SetActive(false);
+        lightning.SetActive(false);
         warning.SetActive(false);
     }
 }

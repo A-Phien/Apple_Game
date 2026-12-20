@@ -21,6 +21,50 @@ public class ItemSpawner : MonoBehaviour
     Transform lastApple;
     readonly List<Transform> choices = new List<Transform>();
 
+    Transform[] orchardPoints;
+    bool autumn;
+    [SerializeField] ItemData gold;
+    [SerializeField] ItemData red;
+    [SerializeField] ItemData green;
+
+    void Awake()
+    {
+        orchardPoints = spawnPoints;
+    }
+
+    public void StartHarvest(SeasonData data)
+    {
+        bossFight = false;
+        spawnPoints = orchardPoints;
+        interval = data.harvestInterval;
+        bossInterval = data.bossInterval;
+        fallSpeed = 2.5f * data.fallMultiplier;
+        powerUpsUnlocked = data.season != Season.Spring;
+        autumn = data.season == Season.Autumn;
+        timer = 0;
+        lastApple = null;
+        enabled = true;
+    }
+
+    public void DropPair()
+    {
+        // Hai quả gần nhau để người chơi có cơ hội hứng cả hai.
+        Transform first = PickPoint(red);
+        DropAt(red, first);
+        Transform second = first;
+        foreach (Transform point in spawnPoints)
+        {
+            float gap = Mathf.Abs(point.position.x - first.position.x);
+            if (gap > .5f && gap < 2.5f)
+            {
+                second = point;
+                break;
+            }
+        }
+        DropAt(green, second);
+        lastApple = second;
+    }
+
     void Start()
     {
         // Tạo sẵn một lần. Vật đã hứng hoặc rơi xuống đất sẽ được dùng lại.
@@ -127,7 +171,10 @@ public class ItemSpawner : MonoBehaviour
         if (!powerUpsUnlocked && (item.type == ItemType.Slow || item.type == ItemType.Magnet))
             return 0;
 
-        return bossFight ? item.bossWeight : item.weight;
+        int weight = bossFight ? item.bossWeight : item.weight;
+        // Nhân đôi mọi trọng số để biểu diễn chính xác 1,5 lần bằng số nguyên.
+        if (autumn && item == gold) return weight * 3;
+        return weight * 2;
     }
 
 #if UNITY_EDITOR

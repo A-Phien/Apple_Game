@@ -1,5 +1,14 @@
 # Luật chơi · GDD V2.0
 
+## Mốc 11 · Chiến dịch bốn mùa
+
+Mỗi mùa thu hoạch 60 giây. Hạ Boss nhận 500, 1.000, 1.500 hoặc 2.000 điểm tùy mùa và hồi 1 HP trong giới hạn. Sau 2 giây hiện kết quả, đổi vườn hoặc thắng nếu vừa hạ Boss đông. Giữ điểm, XP, cấp, combo và hạng thẻ. Dọn đạn, vật phẩm, đòn đang chạy và mana. Hồi Khiên phép nếu đã chọn. Đầu mùa mới có thể dùng lại các kỹ năng.
+
+- Xuân có gió nhẹ 0,35 đơn vị/giây, thông báo trước khi đổi hướng 1 giây, đổi mỗi 6 giây. Bão Boss tạm thay thế gió nhẹ.
+- Hè mở Magnet và Slow cho các mùa còn lại. Sét báo trước 1,2 giây, vùng sát thương hoạt động 0,35 giây theo chu kỳ 12 giây. Trong trận Boss chỉ có đòn sét của Boss.
+- Thu tăng trọng số táo vàng lên 1,5 lần và thả thêm một quả đỏ, một quả xanh mỗi 10 giây trong lúc thu hoạch.
+- Đông tăng tốc 8 và giảm tốc 6 đơn vị/giây² khi chạy trên băng. Giữ quán tính trong trận Boss.
+
 ## Mốc 10 · Boss mùa xuân
 
 | Máu | Trạng thái | Đòn và thời gian nghỉ |

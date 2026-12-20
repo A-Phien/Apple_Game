@@ -1,5 +1,18 @@
 # Báo cáo kiểm thử
 
+## Mốc 11 · 21/12/2026
+
+Unity 6000.6.2f1, Play Mode trên bản sao dự án. Spring map PASS. Lần cuối đạt 61/61 điều kiện. Đã đối chiếu SHA-256 của 37 tệp trong Assets. Mã thử và nhật ký cục bộ ở Logs/M11Tests.
+
+| Nhóm | Kết quả |
+|---|---|
+| Thời tiết | Gió báo trước và đổi chiều. Sét mùa hè dừng khi pause, chỉ gây sát thương trong vùng đang bật. Khi đánh Boss, sét của Boss có cảnh báo riêng. Thu thả thêm 2 táo, trọng số vàng tăng 1,5 lần. Đông trượt, giảm tốc đến dừng, giữ quán tính trong trận Boss |
+| Bốn mùa | Kiểm tra lần sinh tự nhiên đầu tiên, tốc độ và chu kỳ mỗi mùa. HP Boss lần lượt 1.000, 1.200, 1.400, 1.600. Đạn R kết liễu cả bốn Boss |
+| Chuyển mùa | Thưởng tích lũy 500, 1.500, 3.000, 5.000 khi không cộng điểm táo. Hồi HP, hồi khiên, giữ XP và hạng, dọn đạn và mana, đặt lại kỹ năng. Bảng kết quả 2 giây |
+| Kết thúc | Victory chỉ sau mùa đông. Chơi lại về xuân, điểm và XP bằng 0. Hết máu trong mùa xuân thì tắt gió và kết thúc |
+
+Thử tự động bằng bàn phím giả lập. Đã cấp sẵn thẻ, XP, mana, hạ HP Boss còn 100 trước khi đạn chạm, tăng tốc hoặc bỏ qua một phần thu hoạch và tắt sinh thường ở một số bước để đo riêng từng cơ chế. Chưa đo cân bằng bằng ván chơi tay trọn chiến dịch hoặc chạy bản Windows.
+
 ## Mốc 10 · 21/12/2026
 
 Unity 6000.6.2f1, Play Mode trên bản sao dự án. Spring map PASS, 35/35 điều kiện đạt. Đối chiếu SHA-256 của 23 tệp Assets. Nhật ký và mã thử cục bộ ở Logs/M10Tests.

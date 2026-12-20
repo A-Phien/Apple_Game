@@ -1,5 +1,19 @@
 # Kiến trúc Unity 2D
 
+## Mốc 11 · Cấu hình bốn mùa trong Gameplay
+
+| Vị trí | Cách kiểm tra |
+|---|---|
+| GameManager → Season Manager | Seasons gồm Spring, Summer, Autumn, Winter theo thứ tự. Sky và ba CrownAndTrunk đổi hình, giữ vị trí điểm sinh. Player, Spawner, Weather và các nhãn đã nối sẵn |
+| Assets/ScriptableObjects/Seasons | Mỗi SeasonData tham chiếu ảnh nền, cây vườn, hình Boss, BossData, thời gian giữa các lần sinh, hệ số rơi và thông số thời tiết |
+| GameManager → Game Manager | Harvest Duration 60, Finish Delay 3, Intro Duration 2, Boss Reward 500. CompleteSeason dọn trận và cộng thưởng, BeginSeason chuyển tiếp trong cùng scene |
+| GameManager → Weather Controller | Hazard dùng lại RootStrike. Cảnh báo trước, bật collider khi sét đánh, tắt khi kết thúc. Sét thời tiết chỉ hoạt động trong Harvest |
+| Harvest → Item Spawner | Red, Green và Gold tham chiếu ba ItemData. StartHarvest đặt lại chín điểm ở vườn sau khi dùng tám điểm trên Boss |
+| Assets/Prefabs/Hazards/RootStrike.prefab | Warning và BoxCollider2D dùng chung. Lightning là tia sét mùa hè. Roots đổi màu xanh băng mùa đông |
+| Canvas → HarvestHUD | Season hiện tên mùa, Weather báo gió hoặc sét, SeasonClear hiện kết quả 2 giây |
+
+Đọc [SeasonData](Assets/Scripts/World/SeasonData.cs) để xem cấu hình, [SeasonManager](Assets/Scripts/World/SeasonManager.cs) để xem bước áp dụng và [WeatherController](Assets/Scripts/World/WeatherController.cs) để xem từng quy tắc. Chuyển động trên băng nằm trong PlayerController.FixedUpdate.
+
 ## Mốc 10 · Điều khiển Boss
 
 | Vị trí | Inspector và nhiệm vụ |

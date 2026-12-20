@@ -58,6 +58,7 @@ public class BossHUD : MonoBehaviour
         manaBar.SetActive(fighting);
         if (!intro && !fighting)
         {
+            hasTitle = false;
             notice.transform.parent.gameObject.SetActive(false);
             return;
         }

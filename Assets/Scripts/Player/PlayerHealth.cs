@@ -46,6 +46,13 @@ public class PlayerHealth : MonoBehaviour
         Invoke(nameof(ResetColor), invincibleTime);
     }
 
+    public void ClearDamageFlash()
+    {
+        CancelInvoke(nameof(ResetColor));
+        nextDamageTime = 0;
+        ResetColor();
+    }
+
     void ResetColor()
     {
         character.color = Color.white;

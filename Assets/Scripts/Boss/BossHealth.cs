@@ -23,6 +23,19 @@ public class BossHealth : MonoBehaviour
         HP = MaxHP;
     }
 
+    public void Prepare(SeasonData season)
+    {
+        CancelInvoke();
+        data = season.boss;
+        HP = MaxHP;
+        LightPoints = 0;
+        blockedUntil = 0;
+        hits.Clear();
+        RemoveShield();
+        ResetColor();
+        SeasonManager.SetArt(tree, season.bossTree, 17.5f, 7.85f);
+    }
+
     public BossPhase PhaseByHP()
     {
         if (HP * 100 <= MaxHP * 40) return BossPhase.Enraged;
@@ -67,6 +80,12 @@ public class BossHealth : MonoBehaviour
 
 
 #if UNITY_EDITOR
+    [ContextMenu("Test Defeat Boss")]
+    void TestDefeat()
+    {
+        if (Application.isPlaying && gameObject.activeInHierarchy && Time.timeScale > 0) HP = 0;
+    }
+
     [ContextMenu("Test Boss 70%")]
     void TestAngry()
     {
