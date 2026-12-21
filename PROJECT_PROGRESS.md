@@ -1,6 +1,6 @@
 # Tiến độ Apple Harvest
 
-**21/12/2026 · Mốc 11/15** — Đã nối bốn mùa, thời tiết và bốn trận Boss. Xem [báo cáo kiểm thử](TEST_REPORT.md). Chờ xác nhận trước khi triển khai mốc 12.
+**21/12/2026 · Mốc 12/15** — Đã thêm menu, trang bị, lưu JSON và kỷ lục. Xem [báo cáo kiểm thử](TEST_REPORT.md). Chờ xác nhận trước khi triển khai mốc 13.
 
 | Mốc | Đầu ra cần nghiệm thu | Trạng thái |
 |---|---|---|
@@ -15,10 +15,14 @@
 | 9 | Q, E, 20 nâng cấp, vật phẩm hỗ trợ | Hoàn thành |
 | 10 | Bão, khiên, táo ánh sáng, ba trạng thái Boss | Hoàn thành |
 | 11 | Bốn mùa, thời tiết, biến thể Boss, kết thúc chiến dịch | Hoàn thành |
-| 12 | Menu, cửa hàng, trang bị, lưu thưởng và kỷ lục | Chưa làm |
+| 12 | Menu, cửa hàng, trang bị, lưu thưởng và kỷ lục | Hoàn thành |
 | 13 | Hình ảnh, hoạt ảnh, âm thanh và hiệu ứng | Chưa làm |
 | 14 | Kiểm thử hồi quy, cân bằng và đo hiệu năng | Chưa làm |
 | 15 | Bản Windows, mã nguồn, báo cáo, video và slide | Chưa làm |
+
+## Bàn giao mốc 12
+
+Mở MainMenu trước Gameplay. Xem [cửa hàng](Docs/M12/M12Shop.png), [cài đặt](Docs/M12/M12Settings.png) và [cách trình bày](README.md). Chưa triển khai mốc 13.
 
 ## Bàn giao mốc 11
 

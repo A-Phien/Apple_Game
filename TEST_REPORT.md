@@ -1,5 +1,19 @@
 # Báo cáo kiểm thử
 
+## Mốc 12 · 21/12/2026
+
+Unity 6000.6.2f1 Play Mode trên bản sao, hồ sơ riêng OrchardM12Test_7717886. Spring map PASS. Lượt chính đạt 84 kiểm tra gồm cả tham chiếu và raycast nút. Mở lại bằng tiến trình Unity khác đạt 7 kiểm tra, trong đó có 2 kiểm tra môi trường lặp lại. Mã thử và nhật ký ở Logs/M12Tests.
+
+| Nhóm | Quan sát |
+|---|---|
+| Menu | MainMenu đứng trước Gameplay. Bấm mở cửa hàng, cài đặt, kỷ lục, bắt đầu, xác nhận, hủy, chơi lại và về menu |
+| Lưu | Dữ liệu mặc định, ID sai, số âm, sao lưu trước khi thay tệp, đọc lại bản dự phòng sau khi làm hỏng file thử. Khóa file tạm khiến giao dịch thất bại và giữ nguyên xu |
+| Trang bị | Từ chối khi thiếu tiền, mua đủ tiền, không thu lại phí khi chọn. Thử cả hai nhân vật, hai giỏ và hai trang phục. Tốc độ 7,7 với Nhanh nhẹn, 8,4 sau một thẻ Thần tốc |
+| Thưởng | 3.200 điểm và 2 Boss được 72 xu. Vượt bốn Boss với 5.000 điểm nhận 180 xu đúng một lần. Về menu giữa ván không nhận thưởng. Ván thua tiếp theo giữ kỷ lục |
+| Khởi động lại | Đọc lại xu, trang bị, số Boss, chiến thắng, điểm cao, cấp cao nhất, âm lượng nhạc và chế độ hiển thị |
+
+Dùng xu thử và lệnh Editor để kết thúc nhanh các mùa. Đã kiểm tra giá trị cài đặt, chưa nghe kiểm âm trên máy người chơi, kiểm tra thoát ứng dụng hay chuyển toàn màn hình trong bản Windows.
+
 ## Mốc 11 · 21/12/2026
 
 Unity 6000.6.2f1, Play Mode trên bản sao dự án. Spring map PASS. Lần cuối đạt 61/61 điều kiện. Đã đối chiếu SHA-256 của 37 tệp trong Assets. Mã thử và nhật ký cục bộ ở Logs/M11Tests.

@@ -1,5 +1,20 @@
 # Luật chơi · GDD V2.0
 
+## Mốc 12 · Trang bị và phần thưởng
+
+Người chơi bắt đầu với 0 xu, nông dân cơ bản, giỏ tre và trang phục cổ điển. Mỗi nhóm chọn một món. Mở khóa chỉ trừ tiền một lần. Có thể đổi lại miễn phí từ cửa hàng.
+
+| Nhóm | Món | Giá | Hiệu lực |
+|---|---|---:|---|
+| Nhân vật | Nhanh nhẹn | 200 | +10% tốc độ |
+| Nhân vật | Bền bỉ | 250 | +1 HP tối đa, giới hạn 5 |
+| Giỏ | Giỏ rộng | 100 | +10% vùng hứng |
+| Giỏ | Giỏ ma thuật | 180 | +10% mana táo tốt |
+| Trang phục | Hoa xuân | 80 | Đổi ngoại hình |
+| Trang phục | Tuyết đông | 120 | Đổi ngoại hình |
+
+Điểm chia 100 lấy phần nguyên, cộng 20 xu cho mỗi Boss đã hạ và 50 xu nếu thắng. Ví dụ 3.200 điểm với 2 Boss và thua được 72 xu. Chỉ kết thúc bằng chiến thắng hoặc hết HP mới ghi thưởng và kỷ lục. Chơi lại hay về menu giữa ván cần xác nhận và không có thưởng.
+
 ## Mốc 11 · Chiến dịch bốn mùa
 
 Mỗi mùa thu hoạch 60 giây. Hạ Boss nhận 500, 1.000, 1.500 hoặc 2.000 điểm tùy mùa và hồi 1 HP trong giới hạn. Sau 2 giây hiện kết quả, đổi vườn hoặc thắng nếu vừa hạ Boss đông. Giữ điểm, XP, cấp, combo và hạng thẻ. Dọn đạn, vật phẩm, đòn đang chạy và mana. Hồi Khiên phép nếu đã chọn. Đầu mùa mới có thể dùng lại các kỹ năng.

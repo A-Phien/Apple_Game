@@ -1,5 +1,9 @@
 # Nguồn tài nguyên
 
+## Mốc 12 · 21/12/2026
+
+Assets/Art/Menu/Orchard.png và Outfits.png là ảnh tạm tạo bằng công cụ tạo ảnh OpenAI từ Farmer.png của dự án. Cửa hàng dùng lại các biểu tượng và giỏ có sẵn. OrchardTheme.wav là giai điệu tạm dài 24 giây, Pick.wav là âm bấm hai nốt. Cả hai được tổng hợp bằng sóng sin từ mã tự viết. Ảnh trong Docs/M12 chụp từ Play Mode với hồ sơ thử riêng.
+
 ## Mốc 11 · 21/12/2026
 
 Dùng công cụ tạo ảnh OpenAI với các ảnh tham chiếu trong dự án Valley.png, Tree.png và DarkTree.png. Ba file tạm trong Assets/Art/Seasons gồm Valleys.png, Trees.png, Bosses.png. Unity tách mỗi file thành ba sprite cho hè, thu và đông. Tia sét dùng Line Renderer. Ảnh Docs/M11 chụp trong Unity Play Mode với dữ liệu thử.

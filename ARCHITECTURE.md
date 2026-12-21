@@ -1,5 +1,18 @@
 # Kiến trúc Unity 2D
 
+## Mốc 12 · MainMenu và Gameplay
+
+| GameObject hoặc tệp | Kiểm tra trong Unity |
+|---|---|
+| File → Build Profiles → Scene List | MainMenu đứng đầu, Gameplay thứ hai, SampleScene tắt |
+| MainMenu → Canvas | Main Menu tham chiếu MainMenuPanel, ShopPanel, HighScorePanel, SettingsPanel. Nút Bắt đầu gọi Play |
+| ShopPanel → Shop Manager | 9 phần tử Slots. Mỗi phần tử chứa ID, giá, nút và nhãn. Giữ nguyên ID để hồ sơ cũ vẫn nhận đúng vật phẩm |
+| Canvas ở cả hai scene | Game Settings điều khiển hai AudioSource và các nút cài đặt. Nhạc nền lặp lại, tiếng bấm phát một lần |
+| Gameplay → Harvest → Upgrade Manager | Character trỏ tới Player/CharacterSprite. Spring Skin và Winter Skin là hai sprite từ Outfits.png. ApplyEquipment chạy một lần đầu ván |
+| Gameplay → Canvas → Harvest HUD | Các bảng tạm dừng, xác nhận, cài đặt và kết quả. GameManager xử lý chuyển scene và gọi FinishRun khi kết thúc |
+
+SaveData mô tả hồ sơ. SaveManager dùng JsonUtility và Application.persistentDataPath. Trên Windows với cấu hình hiện tại, tệp nằm ở %USERPROFILE%/AppData/LocalLow/DefaultCompany/Apple_Game/orchard.json. Khi thay thế, file trước được lưu thành orchard.json.bak. File lỗi được đổi tên kèm đuôi .invalid và dấu thời gian trước khi thử đọc dự phòng. Không lưu tiến độ giữa ván.
+
 ## Mốc 11 · Cấu hình bốn mùa trong Gameplay
 
 | Vị trí | Cách kiểm tra |

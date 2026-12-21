@@ -29,6 +29,11 @@ public class HarvestHUD : MonoBehaviour
     [SerializeField] TMP_Text resultTitle;
     [SerializeField] TMP_Text resultScore;
 
+    [SerializeField] GameObject settingsPanel;
+    [SerializeField] TMP_Text confirmTitle, confirmDetails, confirmButton;
+    [SerializeField] TMP_Text resultReward;
+    bool goingHome;
+
     int lastSecond = -1;
 
     void LateUpdate()
@@ -64,10 +69,43 @@ public class HarvestHUD : MonoBehaviour
     {
         pausePanel.SetActive(visible);
         confirmPanel.SetActive(false);
+        settingsPanel.SetActive(false);
+    }
+
+    public void OpenSettings()
+    {
+        pausePanel.SetActive(false);
+        settingsPanel.SetActive(true);
+    }
+
+    public bool CloseSubmenu()
+    {
+        if (pausePanel.activeSelf) return false;
+        ShowPause(true);
+        return true;
+    }
+
+    public void ConfirmHome()
+    {
+        ConfirmRestart();
+        goingHome = true;
+        confirmTitle.text = "Về menu chính?";
+        confirmDetails.text = "Mất tiến độ ván này và không nhận xu.";
+        confirmButton.text = "Về menu";
+    }
+
+    public void ConfirmAction()
+    {
+        if (goingHome) game.Home();
+        else game.Restart();
     }
 
     public void ConfirmRestart()
     {
+        goingHome = false;
+        confirmTitle.text = "Chơi lại từ đầu?";
+        confirmDetails.text = "Bạn sẽ mất tiến độ ván này.";
+        confirmButton.text = "Chơi lại";
         pausePanel.SetActive(false);
         confirmPanel.SetActive(true);
     }
@@ -77,11 +115,14 @@ public class HarvestHUD : MonoBehaviour
         ShowPause(true);
     }
 
-    public void ShowResult(bool survived)
+    public void ShowResult(bool survived, int bosses, bool saved)
     {
         ShowPause(false);
         resultTitle.text = survived ? "Thắng cả bốn mùa!" : "Hết máu!";
         resultScore.text = $"Điểm {harvest.Score}     Cấp {xp.Level}";
+        int coins = SaveManager.Reward(harvest.Score, bosses, survived);
+        resultReward.text = $"Boss đã hạ  {bosses}/4     Kỷ lục  {SaveManager.Load().bestScore}\n+{coins} xu";
+        if (!saved) resultReward.text = $"Boss đã hạ  {bosses}/4     Không lưu được thưởng!";
         resultPanel.SetActive(true);
     }
 }

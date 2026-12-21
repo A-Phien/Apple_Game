@@ -9,6 +9,21 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] PlayerHealth health;
     [SerializeField] bool bossShieldAvailable;
 
+    [SerializeField] SpriteRenderer character;
+    [SerializeField] Sprite springSkin, winterSkin;
+    SaveData gear;
+
+    public void ApplyEquipment()
+    {
+        gear = SaveManager.Load();
+        if (gear.equippedCharacter == "strong") health.IncreaseMaxHP();
+
+        // Trang phục chỉ đổi hình, giữ nguyên vùng va chạm.
+        if (gear.equippedSkin == "spring") character.sprite = springSkin;
+        if (gear.equippedSkin == "winter") character.sprite = winterSkin;
+        player.ApplyUpgrades(this);
+    }
+
     public int LightPower => 1 + Bonus(Stat.LightPower);
 
     // Hạng chỉ tồn tại trong ván hiện tại. Không ghi vào file thẻ.
@@ -25,6 +40,10 @@ public class UpgradeManager : MonoBehaviour
         int total = 0;
         foreach (UpgradeData card in cards)
             if (card.stat == stat) total += Rank(card) * card.percent;
+        // Cộng thưởng trang bị và thẻ trên cùng chỉ số gốc.
+        if (stat == Stat.MoveSpeed && gear.equippedCharacter == "fast") total += 10;
+        if (stat == Stat.BasketWidth && gear.equippedBasket == "wide") total += 10;
+        if (stat == Stat.Mana && gear.equippedBasket == "magic") total += 10;
         return 100 + total;
     }
 

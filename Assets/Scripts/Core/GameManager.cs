@@ -34,6 +34,8 @@ public class GameManager : MonoBehaviour
     public float TimeLeft { get; private set; }
     float waitTime;
     bool restarting;
+    int bossesDefeated;
+    string runId;
 
     void Awake()
     {
@@ -43,6 +45,8 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        runId = System.Guid.NewGuid().ToString();
+        upgrades.ApplyEquipment();
         BeginSeason(0);
     }
 
@@ -82,6 +86,7 @@ public class GameManager : MonoBehaviour
 
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
+            if (State == GameState.Paused && hud.CloseSubmenu()) return;
             TogglePause();
             return;
         }
@@ -213,6 +218,7 @@ public class GameManager : MonoBehaviour
         waitTime = 0;
         StopGameplay();
         boss.gameObject.SetActive(false);
+        bossesDefeated++;
         int reward = bossReward * (seasons.Index + 1);
         harvest.RewardBoss(reward);
         seasons.ShowClear(reward);
@@ -220,13 +226,15 @@ public class GameManager : MonoBehaviour
 
     void EndRun(bool survived)
     {
+        if (State == GameState.Ended) return;
         State = GameState.Ended;
         if (!survived) StopGameplay();
         seasons.HideClear();
         Phase = survived ? RunPhase.Victory : RunPhase.GameOver;
 
         Time.timeScale = 0;
-        hud.ShowResult(survived);
+        bool saved = SaveManager.FinishRun(runId, harvest.Score, xp.Level, bossesDefeated, survived);
+        hud.ShowResult(survived, bossesDefeated, saved);
     }
 
 #if UNITY_EDITOR
@@ -239,6 +247,14 @@ public class GameManager : MonoBehaviour
         ShowBoss();
     }
 #endif
+
+    public void Home()
+    {
+        if (restarting) return;
+        restarting = true;
+        Time.timeScale = 1;
+        SceneManager.LoadScene("MainMenu");
+    }
 
     public void Restart()
     {

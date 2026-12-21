@@ -2,15 +2,28 @@
 
 Đồ án Unity 2D của A Phiên cho Windows PC, khung hình 16:9, mục tiêu 1920 × 1080. [GDD V2.0](Apple_Harvest_Magical_Orchard_GDD_V2.docx) là đặc tả chính thức. V2 được ưu tiên khi có khác biệt với V1.
 
-**Mốc 11/15 · Chiến dịch bốn mùa.** Mở Gameplay, bấm Play và nhấp vào cửa sổ Game để điều khiển. Hứng táo và hạ lần lượt bốn Cổ Thụ để chiến thắng.
+**Mốc 12/15 · Menu và lưu game.** Mở MainMenu, bấm Play rồi chọn Bắt đầu. Hứng táo và hạ lần lượt bốn Cổ Thụ để chiến thắng.
 
 ## Mở và kiểm tra trong Unity
 
 1. Trong Unity Hub, mở thư mục chứa `Assets`, `Packages` và `ProjectSettings` bằng Editor **6000.6.2f1**. Đợi Unity nhập tài nguyên và biên dịch xong.
-2. Nếu Editor đang mở, chọn Assets → Refresh và chờ nhập xong. Mở `Assets/Scenes/Gameplay.unity` trong Project. SampleScene vẫn là bản mẫu gốc.
-3. Chọn Game View 16:9 hoặc 1920 × 1080. Trong Scene View bật Gizmos để xem chín vòng tròn xanh dưới tán và hai đường đánh dấu mặt đất, vùng thu hồi.
+2. Nếu Editor đang mở, chọn Assets → Refresh và chờ nhập xong. Mở `Assets/Scenes/MainMenu.unity` trong Project. SampleScene vẫn là bản mẫu gốc.
+3. Chọn Game View 16:9 hoặc 1920 × 1080. Để kiểm tra riêng bản đồ, mở scene Gameplay. Trong Scene View bật Gizmos để xem chín vòng tròn xanh dưới tán và hai đường đánh dấu mặt đất, vùng thu hồi.
 4. Chọn **Apple Harvest → Validate Spring Map**. Xem kết quả trong Window → General → Console. Thông báo thành công bắt đầu bằng `Spring map PASS`.
 5. Các prefab đã được đặt sẵn. Xem [hướng dẫn Inspector](ARCHITECTURE.md) trước khi sửa. Giữ nguyên Input System Package (New).
+
+## Chạy thử và trình bày mốc 12
+
+1. Từ [menu chính](Docs/M12/M12Home.png), chọn **Cài đặt** để xem phím và thử âm lượng. Toàn màn hình được lưu trong Editor và áp dụng khi chạy bản Windows.
+2. Để thử nhanh phần thưởng, vào **Bắt đầu**, dùng hai lệnh thử của mốc 11 cho cả bốn mùa. Các ván dùng lệnh thử trong Editor cũng ghi thưởng thật vào hồ sơ cục bộ. Nếu chỉ có 5.000 điểm thưởng Boss, chiến thắng nhận 180 xu.
+3. Từ kết quả, chọn **Về menu → Cửa hàng**. Thử mở Giỏ rộng giá 100 xu rồi nhấn **Trang bị**. Ở ván tiếp theo, xem Player → Basket → Scale X bằng 1,1 trước khi chọn thẻ. Tắt Play và mở lại để kiểm tra lựa chọn được lưu.
+4. Mở **Kỷ lục** để xem điểm, cấp cao nhất, tổng số Boss đã hạ và số lần chiến thắng. Esc trong ván để tạm dừng. Nếu về menu giữa ván, tiến độ ván đó bị bỏ và không nhận xu.
+
+### Ba câu hỏi dễ gặp khi bảo vệ
+
+- **Vì sao bấm Chơi lại không cộng thưởng lần hai?** Mỗi lần bắt đầu ván, GameManager tạo một mã mới. FinishRun kiểm tra mã ván vừa lưu trước khi cộng xu.
+- **Vì sao mua giỏ một lần mà dùng được nhiều ván?** File JSON chứa danh sách mã đã mở và mã giỏ đang chọn. Khi bắt đầu ván, ApplyEquipment đọc lựa chọn rồi áp dụng chỉ số.
+- **Nếu không lưu được thì sao?** Cửa hàng chỉ báo thành công sau khi ghi file. SaveManager ghi vào file tạm trước khi thay thế file cũ và giữ một bản dự phòng.
 
 ## Chạy thử và trình bày mốc 11
 
